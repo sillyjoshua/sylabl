@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/sylabl-errors", "crates/sylabl-protocol", "crates/sylabl-core", "crates/sylabl-audio", "crates/sylabl-app", "crates/sylabl-android", "crates/sylabl-tauri"]
 
 [workspace.package]
-version = "0.17.4"
+version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/sillyjoshua/sylabl"

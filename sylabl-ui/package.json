@@ -1,7 +1,7 @@
 {
   "name": "sylabl-ui",
   "private": true,
-  "version": "0.17.4",
+  "version": "0.1.0",
   "type": "module",
   "description": "Sylabl's user interface (Svelte), shown by the Tauri shell.",
   "scripts": {

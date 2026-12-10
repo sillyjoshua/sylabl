@@ -1,9 +1,7 @@
-# Sylabl 0.17.4 - 2026-12-09
+# Sylabl 0.1.0 - 2026-12-10
 
-- **Notifications**: what you read or remove stays that way on every device; on the phone swipe one away or use its x, and hide a new release on Home.
-- **Jam on Desktop**: a computer relaying your phone shows its Jam in Discord, with the Join Jam button when the phone shares it.
-- **Spatial audio**: the 5.1 check is much faster through r-dlp and already runs for search results and upcoming songs, so a preloaded song starts as 5.1.
-- **Sound menu**: it fades in and out, and section titles on artist and profile pages are bigger.
-- **Desktop fixes**: the Sound menu now changes speed, pitch and reverb, and official versions, saving lyrics, the 5.1 check, taste export and import work again.
+- Initial release of **Sylabl**, a fork of [Glyph](https://github.com/glyphmusic/apps) originally created by Mailo (`@glyphmusic`).
+- Rebranded the app, desktop/mobile packages, icons, and documentation to Sylabl while keeping Glyph's UI and upstream service/plugin compatibility.
+- Added contributor attribution for Mailo (`@glyphmusic`) in `CONTRIBUTORS.md`, `README.md`, and the in-app About/Onboarding screens.
 
 See CHANGELOG.md for the complete changes.
