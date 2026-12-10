@@ -160,6 +160,7 @@ jobs:
 
   publish:
     needs: [build, android]
+    if: ${{ always() && needs.build.result != 'failure' && needs.android.result != 'failure' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
