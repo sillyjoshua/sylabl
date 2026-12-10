@@ -66,11 +66,11 @@ for p in sorted(SRC.glob("ic_launcher*.png")):
     build(p, DEFAULT_ACCENT if p.name == "ic_launcher.png" else None)
     print("made", p.name)
 
-# Desktop "Glyph Test" (scripts/build-desktop-test.ps1): PNGs plus a .ico.
+# Desktop "Sylabl Test" (scripts/build-desktop-test.ps1): PNGs plus a .ico.
 ICONS = ROOT.parent.parent.parent.parent / "assets/icons"
 TEST = ICONS / "test"
 TEST.mkdir(parents=True, exist_ok=True)
 for n in (16, 32, 48, 64, 128, 256, 512):
     build(ICONS / f"icon-{n}.png", DEFAULT_ACCENT, TEST)
-Image.open(TEST / "icon-256.png").save(TEST / "glyph.ico", sizes=[(n, n) for n in (16, 24, 32, 48, 64, 128, 256)])
+Image.open(TEST / "icon-256.png").save(TEST / "sylabl.ico", sizes=[(n, n) for n in (16, 24, 32, 48, 64, 128, 256)])
 print("made desktop icons in", TEST)

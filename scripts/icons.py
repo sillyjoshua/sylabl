@@ -1,4 +1,4 @@
-"""Helpers for Glyph's own icons (assets/icons/ui). See docs/ICONS.md.
+"""Helpers for Sylabl's own icons (assets/icons/ui). See docs/ICONS.md.
 
   python scripts/icons.py check              check every icon against the rules
   python scripts/icons.py preview [out.html] page with all icons (default target/icons.html)
@@ -18,7 +18,7 @@ HEAD = (
     '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" '
     'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
 )
-NOTE = "<!-- Glyph icon set, see docs/ICONS.md -->"
+NOTE = "<!-- Sylabl icon set, see docs/ICONS.md -->"
 
 
 # ---- numbers -------------------------------------------------------------
@@ -164,7 +164,7 @@ def preview(out):
             svg = f.read()
         cells.append(f'<div class=c><div class=r><i class=b>{svg}</i><i>{svg}</i><i class=s>{svg}</i></div><span>{name}</span></div>')
     page = (
-        "<!doctype html><meta charset=utf-8><title>Glyph icons</title><style>"
+        "<!doctype html><meta charset=utf-8><title>Sylabl icons</title><style>"
         "body{margin:0;padding:16px;background:#030303;color:#f2f2f2;font:12px Inter,system-ui,sans-serif}"
         ".g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}"
         ".c{background:rgba(20,20,20,.75);border-radius:10px;padding:10px}.r{display:flex;align-items:center;gap:14px}"

@@ -16,7 +16,7 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   # Build cache in two layers: rust-cache restores the compiled dependencies,
-  # sccache (workspace crates only) skips Glyph's own crates that did not
+  # sccache (workspace crates only) skips Sylabl's own crates that did not
   # change since an earlier run. If the cache service fails, rustc compiles
   # normally instead of failing the job.
   SCCACHE_GHA_ENABLED: "true"
@@ -47,22 +47,22 @@ jobs:
             libayatana-appindicator3-dev libgtk-3-dev libasound2-dev libdbus-1-dev \
             libssl-dev pkg-config
       - name: Test core crates
-        run: cargo test -p glyph-errors -p glyph-protocol -p glyph-core -p glyph-audio
+        run: cargo test -p sylabl-errors -p sylabl-protocol -p sylabl-core -p sylabl-audio
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: glyph-ui/package-lock.json
+          cache-dependency-path: sylabl-ui/package-lock.json
       - name: Check error codes catalog
         run: node scripts/generate-errors.mjs --check
       - name: Build the UI
         run: |
-          npm --prefix glyph-ui ci
-          npm --prefix glyph-ui run check
-          npm --prefix glyph-ui run test
-          npm --prefix glyph-ui run build
+          npm --prefix sylabl-ui ci
+          npm --prefix sylabl-ui run check
+          npm --prefix sylabl-ui run test
+          npm --prefix sylabl-ui run build
       - name: Check Tauri app
-        run: cargo check -p glyph-tauri
+        run: cargo check -p sylabl-tauri
 
   # macOS-only code of the Tauri app (Dock menu, links handed to the app)
   # cannot be checked from Linux.
@@ -80,10 +80,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: glyph-ui/package-lock.json
+          cache-dependency-path: sylabl-ui/package-lock.json
       - name: Build the UI
         run: |
-          npm --prefix glyph-ui ci
-          npm --prefix glyph-ui run build
+          npm --prefix sylabl-ui ci
+          npm --prefix sylabl-ui run build
       - name: Check Tauri app
-        run: cargo check -p glyph-tauri
+        run: cargo check -p sylabl-tauri

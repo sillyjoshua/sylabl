@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Player widget (4 x 2): cover, song, progress and the controls
-     (GlyphWidget.Player, GlyphWidgets). -->
+     (SylablWidget.Player, SylablWidgets). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -33,7 +33,7 @@
             android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
             android:singleLine="true"
-            android:text="Glyph"
+            android:text="Sylabl"
             android:textColor="#FFF2F2F2"
             android:textSize="15sp" />
 

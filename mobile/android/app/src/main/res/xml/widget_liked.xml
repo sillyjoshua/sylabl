@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Liked Songs widget (GlyphWidget.Liked): 2 x 2 cells, resizable. -->
+<!-- Liked Songs widget (SylablWidget.Liked): 2 x 2 cells, resizable. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_liked_description"
     android:initialLayout="@layout/widget_liked"

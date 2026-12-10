@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "glyph-android"
+rootProject.name = "sylabl-android"
 include ":app"

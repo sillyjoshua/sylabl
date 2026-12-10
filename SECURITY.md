@@ -3,7 +3,7 @@
 ## Supported versions
 
 Security fixes ship in new releases on `main`. Only the latest release is
-supported; the in-app updater installs releases signed with the Glyph release
+supported; the in-app updater installs releases signed with the Sylabl release
 key (`release-key.pub`, `SHA256SUMS.txt.minisig`).
 
 | Version | Supported |
@@ -14,14 +14,14 @@ key (`release-key.pub`, `SHA256SUMS.txt.minisig`).
 ## Reporting a vulnerability
 
 Report security vulnerabilities privately through
-**[GitHub Security Advisories](https://github.com/glyphmusic/apps/security/advisories/new)**
+**[GitHub Security Advisories](https://github.com/sillyjoshua/sylabl/security/advisories/new)**
 (also listed in [glyph.my/.well-known/security.txt](https://glyph.my/.well-known/security.txt)).
 
 Do **not** open a public issue or pull request for a security problem.
 
 Please include:
 
-- the Glyph version or commit hash and operating system,
+- the Sylabl version or commit hash and operating system,
 - steps or a minimal proof of concept (manifest, share code, response or file) to reproduce the problem,
 - what an attacker can read, change or execute.
 
@@ -29,10 +29,10 @@ Please include:
 
 ### In scope for this repository
 
-- Sandbox, permission or host-allowlist escapes in the WebAssembly plugin runtime (`crates/glyph-core`, `net.fetch` private-network/host checks, secret settings isolation)
+- Sandbox, permission or host-allowlist escapes in the WebAssembly plugin runtime (`crates/sylabl-core`, `net.fetch` private-network/host checks, secret settings isolation)
 - Signature or checksum verification bypasses in the in-app updater (`release-key.pub`, `SHA256SUMS.txt.minisig`)
 - End-to-end encryption or key-handling flaws in account sync
-- Path traversal, arbitrary file access or code execution via plugin manifests, themes, share codes (`glyph:playlist:…`), `glyph://` links, the local MCP server or remote provider/server responses
+- Path traversal, arbitrary file access or code execution via plugin manifests, themes, share codes (`sylabl:playlist:…`), `sylabl://` links, the local MCP server or remote provider/server responses
 
 ### Other repositories and channels
 

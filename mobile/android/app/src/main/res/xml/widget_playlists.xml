@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Playlists widget (GlyphWidget.Playlists): 4 x 2 cells, resizable. -->
+<!-- Playlists widget (SylablWidget.Playlists): 4 x 2 cells, resizable. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_playlists_description"
     android:initialLayout="@layout/widget_playlists"

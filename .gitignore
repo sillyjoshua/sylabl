@@ -10,4 +10,4 @@ __pycache__/
 scripts/guide-clips/raw/
 scripts/guide-clips/rawm/
 .claude/
-glyph-ui/.playwright-cli/
+sylabl-ui/.playwright-cli/

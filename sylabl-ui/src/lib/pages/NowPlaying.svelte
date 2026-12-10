@@ -1,0 +1,304 @@
+<script lang="ts">
+  // now_playing.rs now_playing: Liner layout. One centred block (px 40, max
+  // 1180, gap 56) of the left column (w 380, gap 16: cover, title / artist,
+  // seek, transport, volume row) and the lyrics. The cover grows with tall
+  // windows (vh x .36, 280..360; zen: vh - 290, max vw x .6, 240..640),
+  // radius 12. Meta: title 16 semibold (zen 20) with the E badge, below it
+  // [DZ] badge, artist link md dim and [PREVIEW 0:30]. Seek: times mono xs
+  // dim, thin bar (cover - 30). Transport (gap 14): shuffle 17, prev 19, play
+  // 44 white circle, next 19, repeat 17; right click opens the control menus.
+  // Volume row (gap 10): mute, bar 150, like 16 pink, sleep timer, download
+  // (ring / pink check), zen. Lyrics only: a centred column (max 820, the
+  // player bar does transport). Zen: only cover + meta, exit button top
+  // right. Nothing playing: empty state.
+  import { fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
+  import ArtistHoverLink from "../components/ArtistHoverLink.svelte";
+  import Icon from "../components/Icon.svelte";
+  import IconButton from "../components/IconButton.svelte";
+  import ToggleButton from "../components/ToggleButton.svelte";
+  import ThinBar from "../components/ThinBar.svelte";
+  import Cover from "../components/Cover.svelte";
+  import SongTitle from "../components/SongTitle.svelte";
+  import SongBadges from "../components/SongBadges.svelte";
+  import Badges from "../components/Badges.svelte";
+  import EmptyState from "../components/EmptyState.svelte";
+  import PlaySylabl from "../components/PlaySylabl.svelte";
+  import Lyrics from "./nowplaying/Lyrics.svelte";
+  import VideoView from "./nowplaying/VideoView.svelte";
+  import { app, type ControlMenu } from "../state.svelte";
+  import { saveMenu } from "./lists/actions";
+  import { t } from "../i18n.svelte";
+  import { fmtTime } from "../fmt";
+  import { press, tip } from "../ui.svelte";
+  import { rating } from "../api/types";
+  import PluginSlot from "../components/PluginSlot.svelte";
+  import Flyout from "../overlays/menu/Flyout.svelte";
+  import SleepBody from "../overlays/menu/SleepBody.svelte";
+
+  let vw = $state(1200), vh = $state(800);
+  let moreOpen = $state(false);
+  const cur = $derived(app.player.current);
+  $effect(() => { void cur?.id; moreOpen = false; });
+  function onWinKey(e: KeyboardEvent) {
+    if (moreOpen && e.key === "Escape") { e.stopPropagation(); moreOpen = false; }
+  }
+  const zen = $derived(app.zen);
+  const cover = $derived(zen ? Math.min(Math.max(Math.min(vh - 290, vw * 0.6), 240), 640) : Math.min(360, Math.max(280, vh * 0.36)));
+  // Big monitors: the whole page (cover column, gap, lyrics) grows together,
+  // like Liner's fullscreenColumnScale. 1 up to 1600x1000, at most 1.6, and
+  // the column (cover + ~260 of controls) always fits the height.
+  const npScale = $derived(Math.max(1, Math.min(vw / 1600, vh / 1000, (vh - 120) / (cover + 260), 1.6)));
+  const pos = $derived(app.position);
+  const dur = $derived(app.player.duration);
+  const frac = $derived(dur ? pos / dur : 0);
+
+  function menu(m: ControlMenu) {
+    return (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); app.closeMenus(); app.controlMenu = { menu: m, x: e.clientX, y: e.clientY }; };
+  }
+  // Sleep timer in the "…" menu: a flyout beside the row that opens on hover
+  // (or a click), right of the menu or left when it would not fit.
+  let sleepSub = $state(false);
+  let sleepFlip = $state(false);
+  $effect(() => { if (!moreOpen) sleepSub = false; });
+  function openSleepSub(e: Event) {
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    sleepFlip = r.right + 12 + 228 + 8 > innerWidth;
+    sleepSub = true;
+  }
+  function trackMenu(e: MouseEvent) {
+    if (!cur) return;
+    e.preventDefault();
+    e.stopPropagation();
+    moreOpen = false;
+    app.openCtx({ x: e.clientX, y: e.clientY, track: cur });
+  }
+  function npMenu(e: MouseEvent) {
+    if (e.defaultPrevented) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("input, textarea, [contenteditable], button, a, [role='menuitem'], [role='slider'], [data-part='menu'], video")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    moreOpen = false;
+    app.openCtx({ x: e.clientX, y: e.clientY, track: cur ?? null, nowPlayingMenu: { inView: true } });
+  }
+  function wheelSeek(n: number) { const s = app.config.ui.wheel_seek_s; if (s && dur) app.seekRelative(n * s); }
+  function wheelVol(n: number) {
+    const s = app.config.ui.wheel_volume_pct / 100;
+    if (!s) return;
+    app.setVolume(Math.min(1, Math.max(0, Math.round((app.volume + n * s) / s) * s)));
+  }
+</script>
+
+<svelte:window bind:innerWidth={vw} bind:innerHeight={vh} onkeydown={onWinKey} />
+
+{#snippet meta()}
+  {#if cur}
+    <div class="meta">
+      <div class="title" class:zen><SongTitle badges={false} rating={rating(cur)} track={cur}>{cur.title}</SongTitle></div>
+      <div class="by">
+        <Badges track={cur} />
+        <ArtistHoverLink name={cur.artist} track={cur} trunc delay={180} class="artist" />
+        <SongBadges track={cur} rating={rating(cur)} />
+        {#if app.player.preview}<span class="pv mono">Preview 0:30</span>{/if}
+      </div>
+    </div>
+  {/if}
+{/snippet}
+
+{#if !cur}
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div class="empty" oncontextmenu={npMenu}><EmptyState title={t("np.empty.title")} sub={t("np.empty.sub")} /></div>
+{:else if zen}
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div class="zen" oncontextmenu={npMenu}>
+    <div class="np-song" oncontextmenu={trackMenu}>
+      <Cover track={cur} size={cover} radius={12} />
+      {@render meta()}
+    </div>
+  </div>
+{:else}
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div class="page" oncontextmenu={npMenu}>
+    {#if app.videoMode}
+      <VideoView />
+    {:else if app.showLyrics && app.lyricsOnly}
+      <div class="root only" style:--np-s={npScale}><div class="col"><Lyrics compact={app.compact} /></div></div>
+    {:else}
+      <div class="root" style:--np-s={npScale}>
+        <div class="wrap">
+          <div class="left" style:--cov="{cover}px">
+            <div class="cov-wrap" oncontextmenu={trackMenu}><Cover track={cur} size={cover} radius={14} /></div>
+            <div class="meta-row">
+              <div class="meta left-align" oncontextmenu={trackMenu}>
+                <div class="title"><SongTitle badges={false} rating={rating(cur)} track={cur}>{cur.title}</SongTitle></div>
+                <div class="by">
+                  <Badges track={cur} />
+                  <ArtistHoverLink name={cur.artist} track={cur} trunc delay={180} class="artist" />
+        <SongBadges track={cur} rating={rating(cur)} />
+                  {#if app.player.preview}<span class="pv mono">Preview 0:30</span>{/if}
+                </div>
+              </div>
+              <div class="meta-acts">
+                <ToggleButton name="heart" size={17} on={app.isLiked(cur)} accent="var(--accent)" onclick={() => app.toggleLike(cur)} oncontextmenu={saveMenu(cur)} />
+              </div>
+            </div>
+            <div class="seek-col">
+              <ThinBar width={cover} value={frac} live={false} onpick={(f) => dur && app.seek(f * dur)} label={dur ? (f) => fmtTime(f * dur) : undefined} onwheelstep={wheelSeek} />
+              <div class="seek-times">
+                <span class="tm mono">{fmtTime(pos)}</span>
+                <span class="tm mono">{dur != null ? fmtTime(dur) : "-:--"}</span>
+              </div>
+            </div>
+            <div class="tr">
+              <ToggleButton name="shuffle" size={17} on={app.player.shuffle || app.controlMenu?.menu === "shuffle"} accent="var(--accent)" onclick={() => app.toggleShuffle()} oncontextmenu={menu("shuffle")} />
+              <IconButton name="skip-back" size={19} color="var(--text)" onclick={() => app.previous()} oncontextmenu={menu("back")} />
+              <button class="play" use:press aria-label={app.playing ? t("common.pause") : t("common.play")} onclick={() => app.togglePlay()}>
+                <PlaySylabl loading={app.loading} playing={app.playing} size={18} button={44} />
+              </button>
+              <IconButton name="skip-forward" size={19} color="var(--text)" onclick={() => app.next()} oncontextmenu={menu("forward")} />
+              <ToggleButton name={app.player.repeat === "one" ? "repeat-1" : "repeat"} size={17} on={app.player.repeat !== "off" || app.controlMenu?.menu === "repeat"} accent="var(--accent)" onclick={() => app.cycleRepeat()} oncontextmenu={menu("repeat")} />
+            </div>
+            <div class="vol">
+              <IconButton name={app.volume <= 0.001 ? "volume-x" : "volume-2"} size={16} color={app.controlMenu?.menu === "volume" ? "var(--accent)" : undefined} onclick={() => app.toggleMute()} oncontextmenu={menu("volume")} />
+              <ThinBar width={Math.max(140, Math.round(cover * 0.5))} value={app.volume} onpick={(f) => app.setVolume(f)} label={(f) => `${Math.round(f * 100)}%`} onwheelstep={wheelVol} />
+              <div class="more-wrap">
+                {#if moreOpen}
+                  <div
+                    class="more-back"
+                    onpointerdown={(e) => { e.stopPropagation(); e.preventDefault(); }}
+                    onclick={(e) => { e.stopPropagation(); moreOpen = false; }}
+                    role="presentation"
+                  ></div>
+                {/if}
+                <button
+                  type="button"
+                  class="more-btn"
+                  class:open={moreOpen}
+                  aria-label={t("tip.ellipsis-vertical")}
+                  use:tip={moreOpen ? undefined : t("tip.ellipsis-vertical")}
+                  onclick={(e) => { e.stopPropagation(); moreOpen = !moreOpen; }}
+                >
+                  <Icon name="ellipsis" size={16} color={app.sleep != null || moreOpen ? "var(--accent)" : undefined} />
+                </button>
+                {#if moreOpen}
+                  <div class="more-menu ink-light" role="menu" tabindex="-1" in:fly={{ y: 6, duration: 140, easing: cubicOut }} out:fly={{ y: 6, duration: 110, easing: cubicOut }} onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()}>
+                    <div class="mi-sub">
+                      <button type="button" class="mi" class:on={app.sleep != null} class:open={sleepSub} role="menuitem" aria-haspopup="menu" aria-expanded={sleepSub}
+                        onpointerenter={openSleepSub} onclick={(e) => { if (sleepSub) sleepSub = false; else openSleepSub(e); }}>
+                        <Icon name="timer" size={15} color={app.sleep != null ? "var(--accent)" : undefined} />
+                        <span>{t("tip.timer")}</span>
+                        <span class="chev"><Icon name="chevron-right" size={14} color="rgba(255,255,255,.4)" /></span>
+                      </button>
+                      {#if sleepSub}<Flyout flip={sleepFlip} top={-5}><SleepBody onpick={() => (moreOpen = false)} /></Flyout>{/if}
+                    </div>
+                    <button type="button" class="mi" role="menuitem" onpointerenter={() => (sleepSub = false)} onclick={() => { moreOpen = false; app.zen = false; app.lyricsOnly = false; app.videoMode = true; }}>
+                      <Icon name="tv" size={15} />
+                      <span>{t("np.mode.video")}</span>
+                    </button>
+                    <button type="button" class="mi" role="menuitem" onpointerenter={() => (sleepSub = false)} onclick={() => { moreOpen = false; app.openWrongSong(cur); }}>
+                      <Icon name="arrow-right-left" size={15} />
+                      <span>{t("tip.wrong_song")}</span>
+                    </button>
+                  </div>
+                {/if}
+              </div>
+            </div>
+            <div class="np-slot" style:width="{cover}px"><PluginSlot place="now_playing" /></div>
+          </div>
+          {#if app.showLyrics}<Lyrics compact={app.compact} />{/if}
+        </div>
+      </div>
+    {/if}
+  </div>
+{/if}
+
+<style>
+  .empty { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .np-song { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .cov-wrap { flex: none; display: flex; }
+  .np-slot { max-width: 100%; }
+  .np-slot:empty { display: none; }
+  .empty :global(.es) { align-self: center; }
+  .page { width: 100%; height: 100%; display: flex; flex-direction: column; min-height: 0; }
+  .top { position: relative; z-index: 20; flex: none; display: flex; align-items: center; justify-content: center; padding: 12px var(--page-x) 0; }
+  .dock {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 5px;
+    border-radius: 10px;
+    background: rgba(18, 18, 20, .74);
+    backdrop-filter: blur(14px);
+    opacity: .72;
+    transition: opacity .2s ease-out, background-color .2s ease-out;
+  }
+  .dock:hover, .dock:focus-within { opacity: 1; background: rgba(22, 22, 26, .92); }
+  .dock-sep { width: 1px; height: 15px; background: rgba(255, 255, 255, .12); margin: 0 3px; }
+  .root { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; padding: 0 40px; }
+  .wrap { width: 100%; max-width: calc(1180px * var(--np-s, 1)); height: 100%; display: flex; align-items: center; gap: calc(64px * var(--np-s, 1)); }
+  .only .col { width: 100%; max-width: calc(820px * var(--np-s, 1)); height: 100%; display: flex; }
+  /* zoom grows cover, title, seek bar and buttons as one block (ThinBar reads its rect, so picking stays right). */
+  .left { flex: none; zoom: var(--np-s, 1); width: var(--cov, 340px); display: flex; flex-direction: column; align-items: center; gap: 15px; }
+  .meta-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; }
+  .meta { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; max-width: 100%; }
+  .meta.left-align { align-items: flex-start; flex: 1; }
+  .meta-acts { flex: none; display: flex; align-items: center; gap: 2px; }
+  .title { font-size: calc(17px * var(--k)); font-weight: 600; max-width: 100%; display: flex; justify-content: center; }
+  .meta.left-align .title { justify-content: flex-start; }
+  .title.zen { font-size: calc(20px * var(--k)); }
+  .by { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; font-size: var(--md); color: var(--dim); }
+  .pv { flex: none; font-size: var(--xs); color: var(--warn); }
+  .seek-col { width: 100%; display: flex; flex-direction: column; gap: 3px; }
+  .seek-times { display: flex; justify-content: space-between; }
+  .tm { font-size: var(--xs); color: var(--dim); }
+  .tr { display: flex; align-items: center; gap: 16px; }
+  .play { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--text); display: grid; place-items: center; transition: opacity .12s, transform .26s var(--ease-spring); }
+  .play:hover { opacity: .88; }
+  .play:global(.pressing) { transform: scale(.87); transition-duration: .09s; transition-timing-function: var(--ease); }
+  .vol { display: flex; align-items: center; gap: 10px; }
+  .more-wrap { position: relative; flex: none; }
+  .more-back { position: fixed; inset: 0; z-index: 29; }
+  .more-btn { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; color: var(--dim); transition: background-color .12s ease-out, color .12s ease-out; }
+  .more-btn:hover, .more-btn.open { background: var(--hover); color: var(--text); }
+  .more-menu {
+    position: absolute;
+    right: 0;
+    bottom: 38px;
+    z-index: 31;
+    min-width: 210px;
+    padding: 5px;
+    border-radius: 10px;
+    background: #1f1f1f;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 7px;
+    font-size: calc(13px * var(--k));
+    color: rgba(255, 255, 255, .86);
+    white-space: nowrap;
+    transition: background-color .12s ease-out, color .12s ease-out;
+  }
+  .mi:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+  .mi.on { color: var(--accent); }
+  .mi.open { background: rgba(255, 255, 255, .08); }
+  .mi-sub { position: relative; }
+  .chev { margin-left: auto; display: grid; place-items: center; }
+  .mk { margin-left: auto; font-size: calc(11px * var(--k)); color: rgba(255, 255, 255, .45); }
+  .zen { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+  /* phones: the cover column stacks over the lyrics */
+  @media (max-width: 760px) {
+    .root { padding: 0 16px; }
+    .wrap { flex-direction: column; justify-content: center; gap: 24px; }
+    .left { width: 100%; }
+  }
+</style>

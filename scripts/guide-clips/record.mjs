@@ -1,9 +1,9 @@
 // Records the feature guide clips from the real app (demo web UI), in English.
 // record.mjs = desktop (16:9), mrecord.mjs = phone (9:16).
-// 1. Start the UI dev server on port 5199 (launch config "glyph-ui-5199").
+// 1. Start the UI dev server on port 5199 (launch config "sylabl-ui-5199").
 // 2. npm i playwright-core (outside the repo is fine) and `npx playwright install chromium`.
 // 3. node record.mjs|mrecord.mjs wrong lyrics loop taste modes plugins jam  -> raw/ or rawm/ frames
-// 4. bash encode.sh   -> glyph-ui/src/lib/pages/guide/clips/*.webm
+// 4. bash encode.sh   -> sylabl-ui/src/lib/pages/guide/clips/*.webm
 import { chromium } from "playwright-core";
 import path from "node:path";
 import fs from "node:fs";
@@ -11,7 +11,7 @@ import fs from "node:fs";
 // Set CHROME to a Chromium binary, or let Playwright find its own.
 const exe = process.env.CHROME || undefined;
 const URL = "http://localhost:5199/";
-const KEYS = ["glyph.ui_style_notice.v1", "glyph.guide.home_v1", "glyph.np_guide_v1", "glyph.guide.mobile_v1", "glyph.guide.mobile_np_v1"];
+const KEYS = ["sylabl.ui_style_notice.v1", "sylabl.guide.home_v1", "sylabl.np_guide_v1", "sylabl.guide.mobile_v1", "sylabl.guide.mobile_np_v1"];
 const W = 900, H = 506;
 
 // A visible mouse pointer (Playwright videos have none) with a soft click mark.

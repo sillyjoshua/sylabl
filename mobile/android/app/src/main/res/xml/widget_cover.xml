@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cover widget (GlyphWidget.Cover): 2 x 2 cells, resizable. -->
+<!-- Cover widget (SylablWidget.Cover): 2 x 2 cells, resizable. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_cover_description"
     android:initialLayout="@layout/widget_cover"

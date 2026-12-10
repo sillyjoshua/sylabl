@@ -1,0 +1,532 @@
+<script lang="ts">
+  // ui/mod.rs: the window root. Glow behind everything; titlebar; sidebar,
+  // page and the right panel (queue / Connect / add songs) in a row with
+  // 10 px gaps; the player bar slides in at the bottom. Settings is a modal
+  // over the page (the UI behind fades out). Menus, dialogs, toasts and
+  // tooltips float on top.
+  import { onMount, tick } from "svelte";
+  import { slide } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
+  import { app } from "./lib/state.svelte";
+  import Logo from "./lib/brand/Logo.svelte";
+  import { applyTheme } from "./lib/theme";
+  import { activeLooks, applyLooks } from "./lib/skin";
+  import { fx, setUiSuspended, watchMotion, startRevealClock, suspendBackground } from "./lib/ui.svelte";
+  import { installKeys } from "./lib/keys";
+  import { installShakeFeedback } from "./lib/feedback";
+  import Background from "./lib/shell/Background.svelte";
+  import CoverBackdrop from "./lib/pages/nowplaying/CoverBackdrop.svelte";
+  import Titlebar from "./lib/shell/Titlebar.svelte";
+  import Sidebar from "./lib/shell/Sidebar.svelte";
+  import CoachMark from "./lib/components/CoachMark.svelte";
+  import PlayerBar from "./lib/shell/PlayerBar.svelte";
+  import OfflineBar from "./lib/shell/OfflineBar.svelte";
+  import Toasts from "./lib/shell/Toasts.svelte";
+  import TooltipLayer from "./lib/shell/TooltipLayer.svelte";
+  import RightPanel from "./lib/shell/RightPanel.svelte";
+  import Page from "./lib/shell/Page.svelte";
+  import Overlays from "./lib/shell/Overlays.svelte";
+  import Outdated from "./lib/overlays/Outdated.svelte";
+  import UpdatePrompt from "./lib/overlays/UpdatePrompt.svelte";
+  import PlaybackHelp from "./lib/overlays/PlaybackHelp.svelte";
+  import SettingsModal from "./lib/settings/SettingsModal.svelte";
+  import Compact from "./lib/compact/Compact.svelte";
+  import { loadPlugins, pl } from "./lib/settings/plugins-state.svelte";
+  import { layout } from "./lib/layout.svelte";
+  import { rememberSplash } from "./lib/overlays/splash-art";
+  import { installMigrateEvents } from "./lib/settings/migrate-state.svelte";
+  import { installSettingsHash } from "./lib/settings/hash.svelte";
+  import { installRoutes } from "./lib/routes.svelte";
+  import { installAccountEvents } from "./lib/account-events.svelte";
+  import { installPwa } from "./lib/pwa.svelte";
+  import { backend } from "./lib/api/backend";
+  import ErrorCard from "./lib/components/ErrorCard.svelte";
+  import Icon from "./lib/components/Icon.svelte";
+  import { setLang, t } from "./lib/i18n.svelte";
+  import { isMac, minimize, close as closeWindow, titlebarDown, inMiniWindow, inShareSheet } from "./lib/window";
+  import AddShared from "./lib/overlays/AddShared.svelte";
+  import NameDialog from "./lib/overlays/NameDialog.svelte";
+  import { closeShareSheet, shareSheetFailed, showShareSheet, startShareSheet } from "./lib/share-sheet.svelte";
+  import { isTauri, isWeb } from "./lib/api/backend";
+  import { mcpq, type McpApproval } from "./lib/settings/plugin-events.svelte";
+  import {
+    setupWebMiniMain,
+    setupWebMiniPopup,
+    syncWebMiniShown,
+    notifyWebMiniClosed,
+    requestWebMiniSync,
+  } from "./lib/web-mini.svelte";
+  import MiniPlayer from "./lib/overlays/MiniPlayer.svelte";
+  import VideoHost from "./lib/pages/nowplaying/VideoHost.svelte";
+  import Restarting from "./lib/overlays/Restarting.svelte";
+  import { restartApp, restartDone, restarting } from "./lib/restart.svelte";
+  import type SearchField from "./lib/shell/SearchField.svelte";
+
+  let search: SearchField | undefined = $state();
+  let titlebar: Titlebar | undefined = $state();
+  let error = $state<string | null>(null);
+  let narrow = $state(false);
+  let winW = $state(typeof window !== "undefined" ? window.innerWidth : 1280);
+  let winH = $state(typeof window !== "undefined" ? window.innerHeight : 820);
+  let resizing = $state<"left" | "right" | null>(null);
+  let pendingMcpConnectId = $state<string | null>(null);
+
+  function checkMcpConnectHash() {
+    if (typeof window === "undefined" || !isWeb()) return;
+    const hash = window.location.hash || "";
+    const m = hash.match(/^#mcp-connect=([^&]+)/);
+    if (!m) return;
+    const id = decodeURIComponent(m[1]);
+    const rest = hash.slice(m[0].length);
+    const newHash = rest ? (rest.startsWith("&") ? "#" + rest.slice(1) : rest) : "";
+    const newUrl = window.location.pathname + window.location.search + newHash;
+    window.history.replaceState(null, "", newUrl);
+    pendingMcpConnectId = id;
+    if (!app.account) {
+      app.toast(t("sp.mcp.web_connect.signin"), "info");
+      app.openSettings("account");
+    }
+  }
+
+  $effect(() => {
+    if (isWeb() && app.account && pendingMcpConnectId) {
+      const id = pendingMcpConnectId;
+      pendingMcpConnectId = null;
+      backend()
+        .call<McpApproval>("mcp_claim_oauth", { id })
+        .then((approval) => {
+          if (approval && !mcpq.approvals.some((a) => a.id === approval.id)) {
+            mcpq.approvals = [approval, ...mcpq.approvals];
+          }
+        })
+        .catch(() => {
+          app.toastProblem(t("sp.mcp.web_connect.failed"));
+        });
+    }
+  });
+
+  // Tauri opens the mini player as a window of its own (`#mini`).
+  const mini = inMiniWindow();
+  // Android: the share sheet over another app (`#share`) shows only the
+  // "Add to Sylabl" sheet on a see-through page (share-sheet.svelte.ts).
+  const share = inShareSheet();
+  let shareStarted = $state(false);
+  if (share) document.documentElement.classList.add("share-sheet");
+  // Nothing left on the sheet page (closed, saved, Back): the window goes.
+  $effect(() => {
+    if (share && shareStarted && !app.pickSongs && !app.nameDialog) closeShareSheet();
+  });
+  if (mini) {
+    document.documentElement.classList.add("mini-window");
+    if (isWeb()) {
+      document.documentElement.style.background = "#0c0c0c";
+      document.body.style.background = "#0c0c0c";
+      document.documentElement.style.colorScheme = "dark";
+    }
+  }
+
+  // Desktop windows never switch to the mobile layout (`compact`), even when
+  // narrow or on coarse-pointer touch laptops; web and phones still do.
+  $effect(() => {
+    const desktop = isTauri() && app.platform !== "android" && app.platform !== "ios";
+    app.compact = desktop ? false : narrow;
+    document.documentElement.classList.toggle("compact", app.compact);
+  });
+
+  onMount(() => {
+    if (share) {
+      // Only phones have it: always the phone layout.
+      narrow = true;
+      watchMotion();
+      // The sheet is up at once; the app starts behind it (a cold start
+      // with a big library takes a while, the screen must not look stuck).
+      setLang(navigator.language);
+      showShareSheet();
+      shareStarted = true;
+      app.init().then(() => {
+        startShareSheet();
+        void backend().call("ui_ready");
+      }).catch((e) => shareSheetFailed(String(e)));
+      return;
+    }
+    if (mini) {
+      let offWebMini: (() => void) | undefined;
+      if (isWeb()) offWebMini = setupWebMiniPopup(app);
+      app.init().then(() => {
+        if (isWeb()) requestWebMiniSync();
+      }).catch((e) => (error = String(e)));
+      startRevealClock();
+      return () => {
+        offWebMini?.();
+        if (isWeb()) notifyWebMiniClosed();
+      };
+    }
+    const fontReady = document.fonts ? document.fonts.load('700 10px "JetBrains Mono"').catch(() => {}) : Promise.resolve();
+    const reveal = async () => {
+      await Promise.race([fontReady, new Promise((r) => setTimeout(r, 150))]);
+      await tick();
+      if (isTauri()) void backend().call("ui_ready");
+    };
+    let dead = false;
+    let offRoutes: (() => void) | undefined;
+    let offSettingsHash: (() => void) | undefined;
+    let cleanupWebMini: (() => void) | undefined;
+    const offPwa = installPwa();
+    const clearStartupListeners = () => {
+      window.removeEventListener("error", onStartupError);
+      window.removeEventListener("unhandledrejection", onStartupRejection);
+    };
+    const onStartupError = (ev: ErrorEvent) => {
+      if (dead || app.ready || error) return;
+      error = ev.error ? String(ev.error) : (ev.message || "Unexpected startup error");
+      clearStartupListeners();
+      void reveal();
+    };
+    const onStartupRejection = (ev: PromiseRejectionEvent) => {
+      if (dead || app.ready || error) return;
+      error = String(ev.reason ?? "Unhandled startup rejection");
+      clearStartupListeners();
+      void reveal();
+    };
+    window.addEventListener("error", onStartupError);
+    window.addEventListener("unhandledrejection", onStartupRejection);
+    if (isWeb()) cleanupWebMini = setupWebMiniMain(app);
+    // Page addresses (/search?q=, /artist/..., ...) only where there is an address bar;
+    // the settings URL fragment (`#settings/...`) stays synced everywhere so reloads keep it open.
+    app.init().then(async () => {
+      if (dead) return;
+      clearStartupListeners();
+      if (backend().kind !== "tauri") offRoutes = installRoutes();
+      offSettingsHash = installSettingsHash();
+      if (backend().kind !== "web") loadPlugins();
+      if (backend().kind !== "web") installMigrateEvents();
+      if (backend().kind === "tauri" || backend().kind === "web") installAccountEvents();
+      await reveal();
+      restartDone();
+    }).catch(async (e) => {
+      if (dead) return;
+      clearStartupListeners();
+      error = String(e);
+      await reveal();
+      restartDone();
+    });
+    // Started by a restart: show the window at once with "Sylabl is restarting".
+    if (restarting.on && isTauri()) void tick().then(() => backend().call("ui_ready"));
+    startRevealClock();
+    const mq = matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1024px)");
+    const sync = () => (narrow = mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    watchMotion();
+    // Ctrl+K: focus the titlebar search (its dropdown opens) without leaving the page.
+    // No titlebar (phone layout, zen): go to the search page and focus its field there.
+    const offKeys = installKeys(() => {
+      if (titlebar) return titlebar.revealSearch();
+      if (app.view !== "search") app.navigate("search");
+      void tick().then(() => {
+        const el = document.getElementById("search-input") as HTMLInputElement | null;
+        el?.focus();
+        el?.select();
+      });
+    });
+    const offShake = installShakeFeedback(() => {
+      if (!app.ready || app.splash || app.onboarding || app.feedbackOpen) return;
+      if (!app.compact && app.platform !== "android" && app.platform !== "ios") return;
+      if (app.config?.ui.shake_feedback === false) return;
+      app.feedbackOpen = true;
+    });
+    checkMcpConnectHash();
+    const onHashChange = () => checkMcpConnectHash();
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      dead = true;
+      clearStartupListeners();
+      offRoutes?.();
+      offSettingsHash?.();
+      cleanupWebMini?.();
+      offPwa();
+      mq.removeEventListener("change", sync);
+      offKeys();
+      offShake();
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  });
+
+  // The mini player button opens / closes that window (and the window's own
+  // close button tells the main window).
+  $effect(() => {
+    const shown = app.miniShown;
+    if (isTauri() && app.ready) {
+      void backend().call("mini_show", { shown });
+    } else if (isWeb() && app.ready) {
+      if (mini) {
+        if (!shown) {
+          notifyWebMiniClosed();
+          window.close();
+        }
+      } else {
+        syncWebMiniShown(app, shown);
+      }
+    }
+  });
+
+  // Plugins' looks: font, corners, icons, style sheet (skin.ts). Paused on
+  // Settings > Plugins and the install warning: there a look can always be
+  // turned off, and the plugin warnings always look like Sylabl.
+  $effect(() => {
+    const paused = (app.settingsOpen && app.settingsPage === "plugins") || !!pl.confirm;
+    applyLooks(app.config && !paused ? activeLooks(pl.ui.looks ?? [], app.config.visuals.theme, app.config.plugins?.own) : []);
+  });
+  // A look's startup animation plays from the next start on (looks arrive
+  // after it began). Saved right away, also on Settings > Plugins, so a
+  // restart straight after installing already shows it.
+  $effect(() => {
+    if (!app.config || !pl.loaded) return;
+    rememberSplash(activeLooks(pl.ui.looks ?? [], app.config.visuals.theme, app.config.plugins?.own).find((l) => l.splash)?.splash);
+  });
+  // A look can put the sidebar on the right; the side panel then opens on the left.
+  const flip = $derived(layout.sidebarRight);
+
+  let uiNoticeChecked = false;
+  $effect(() => {
+    if (!app.config) return;
+    applyTheme(app.config.visuals.theme, app.config.ui.text_scale, app.config.ui.font, app.config.ui.icon_style);
+    // Performance mode: no decode effects, placeholder characters stand
+    // still, no blur behind panels.
+    const perf = !!app.config.visuals.performance_mode;
+    // Reduced motion: the loading effect starts off until it is switched on by hand.
+    fx.ascii = app.config.visuals.ascii_effects && (!fx.reduce || app.asciiFxChosen);
+    fx.still = perf;
+    document.documentElement.classList.toggle("perf", perf);
+  });
+
+  // One-time notice for returning users when the refreshed font & filled icons roll out.
+  $effect(() => {
+    if (uiNoticeChecked || !app.ready || !app.config || mini || share) return;
+    uiNoticeChecked = true;
+    let seen = !!app.config.ui.ui_style_notice_seen;
+    try { if (!seen && localStorage.getItem("sylabl.ui_style_notice.v1")) seen = true; } catch {}
+    if (seen) return;
+    const returning =
+      app.library.liked.length > 0 ||
+      app.library.playlists.length > 0 ||
+      app.library.recent.length > 0 ||
+      app.library.saved_albums.length > 0;
+    try { localStorage.setItem("sylabl.ui_style_notice.v1", "1"); } catch {}
+    void app.setConfig((c) => { c.ui.ui_style_notice_seen = true; });
+    if (!returning) return;
+    setTimeout(() => {
+      if (!app.onboarding && !app.settingsOpen) app.uiRefreshOpen = true;
+    }, 650);
+  });
+
+  // Song + lyrics in Now Playing carries its own transport: no bar there.
+  const fullNp = $derived(app.view === "now_playing" && !!app.player.current && !(app.showLyrics && app.lyricsOnly) && !app.zen);
+  const showBar = $derived(!fullNp && !!app.player.current);
+  const rightOpen = $derived(!app.zen && (app.showQueue || app.showDevices || app.addSongsOpen));
+  const zen = $derived(app.zen && app.view === "now_playing" && !!app.player.current && !app.settingsOpen);
+  // Lyrics only: no sidebar either (the player bar stays for transport).
+  const lyricsOnlyNp = $derived(app.view === "now_playing" && !!app.player.current && app.showLyrics && app.lyricsOnly && !app.videoMode && !app.zen);
+  // Short windows: the sidebar runs all the way down and the player bar is
+  // shortened at the sides, so it sits beside the sidebar (and the queue
+  // panel) instead of squeezing the sidebar above it. Without a sidebar the
+  // player keeps its full width.
+  const noSide = $derived(zen || fullNp || lyricsOnlyNp);
+  const tight = $derived(winH < 660 && showBar && !noSide);
+  const leftW = $derived(Math.min(app.leftSidebarW, Math.max(64, winW - (rightOpen ? 260 : 0) - 340)));
+  const rightW = $derived(Math.min(app.rightSidebarW, Math.max(260, winW - leftW - 340)));
+
+  $effect(() => {
+    setUiSuspended("sash", resizing !== null);
+    return () => setUiSuspended("sash", false);
+  });
+
+  let layoutInit = false;
+  $effect(() => {
+    void app.view;
+    void rightOpen;
+    void showBar;
+    void app.compact;
+    if (!layoutInit) { layoutInit = true; return; }
+    suspendBackground(260);
+  });
+
+  // A side column opens and closes by growing its width, together with the
+  // gap to the page, so the page moves along instead of jumping.
+  function collapse(node: HTMLElement, { before = false }: { before?: boolean } = {}) {
+    const w = node.offsetWidth;
+    const gap = parseFloat(getComputedStyle(node.parentElement!).columnGap) || 0;
+    // The margin goes on the edge that faces the page.
+    const edge = before !== flip ? "left" : "right";
+    return {
+      duration: 240,
+      easing: cubicOut,
+      css: (t: number, u: number) => `width:${t * w}px;min-width:0;margin-${edge}:${-u * gap}px;opacity:${t};overflow:hidden`,
+    };
+  }
+
+  function startResize(e: PointerEvent, side: "left" | "right") {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const startX = e.clientX;
+    // Mirrored when a look puts the sidebar on the right.
+    const dir = flip ? -1 : 1;
+    const startW = side === "left" ? leftW : rightW;
+    let latestX = startX;
+    let rafId = 0;
+    resizing = side;
+    document.documentElement.style.cursor = "col-resize";
+    const applyWidth = () => {
+      rafId = 0;
+      if (side === "left") {
+        const max = Math.max(64, Math.min(280, winW - (rightOpen ? rightW : 0) - 340));
+        app.setLeftSidebarW(Math.min(max, startW + dir * (latestX - startX)));
+      } else {
+        const max = Math.max(260, Math.min(580, winW - leftW - 340));
+        app.setRightSidebarW(Math.min(max, startW + dir * (startX - latestX)));
+      }
+    };
+    const move = (ev: PointerEvent) => {
+      latestX = ev.clientX;
+      if (!rafId) rafId = requestAnimationFrame(applyWidth);
+    };
+    const end = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        applyWidth();
+      }
+      removeEventListener("pointermove", move);
+      removeEventListener("pointerup", end);
+      removeEventListener("pointercancel", end);
+      document.documentElement.style.cursor = "";
+      resizing = null;
+      if (side === "left") app.setLeftSidebarW(app.leftSidebarW, true);
+      else app.setRightSidebarW(app.rightSidebarW, true);
+    };
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
+  }
+</script>
+
+<svelte:window bind:innerWidth={winW} bind:innerHeight={winH} />
+
+{#if !mini && !share && (app.ready || error)}<Background blurred={app.settingsOpen || app.onboarding} />{/if}
+{#if app.ready && !app.compact}<CoverBackdrop blurred={app.settingsOpen || app.onboarding} />{/if}
+
+{#if share}
+  {#if app.pickSongs}<AddShared />{/if}
+  {#if app.nameDialog}<NameDialog />{/if}
+{:else if mini}
+  {#if app.ready}<MiniPlayer />{:else if error}<p class="mini-err">{error}</p>{/if}
+{:else if error}
+  <div class="fatal">
+    <div class="ftb" class:mac={isMac()} onmousedown={titlebarDown} role="presentation" data-tauri-drag-region>
+      <span class="logo"><Logo size={15} mark={false} /></span>
+      <span class="sp"></span>
+      {#if isTauri() && !isMac() && app.platform !== "android" && app.platform !== "ios"}
+        <button class="wb" aria-label="Minimize" onclick={minimize}><Icon name="minus" size={13} /></button>
+        <button class="wb close" aria-label="Close" onclick={closeWindow}><Icon name="x" size={13} /></button>
+      {/if}
+    </div>
+    <div class="fbody">
+      <ErrorCard title={t("error.start.title")} body={t("error.start.body")} detail={error} code="GX-WEB-005" onretry={() => restartApp()} />
+    </div>
+  </div>
+{:else if app.ready}
+  {#if app.compact}
+    <Compact />
+  {:else}
+    <div class="root" class:tight class:flip class:dim={app.settingsOpen || app.onboarding} class:resizing={resizing !== null}
+      style:--side-w="{leftW}px" data-skin>
+      <Titlebar bind:this={titlebar} bind:search />
+      <div class="body" class:with-bar={showBar} class:flip>
+        {#if !zen && !fullNp && !lyricsOnlyNp}
+          <!-- Slides and fades out / in (lyrics only, full Now Playing) instead of popping. -->
+          <div class="side" transition:collapse>
+          <Sidebar width={leftW} />
+          <div class="sash left" class:on={resizing === "left"} role="separator" aria-orientation="vertical" aria-label="Resize left sidebar"
+            onpointerdown={(e) => startResize(e, "left")} ondblclick={() => app.setLeftSidebarW(app.leftSidebarW > 64 ? 64 : 210, true)}></div>
+          </div>
+        {/if}
+        <main class="main" data-part="page">
+          <Page />
+        </main>
+        {#if rightOpen}
+          <div class="rside" transition:collapse={{ before: true }}>
+          <div class="sash" class:on={resizing === "right"} role="separator" aria-orientation="vertical" aria-label="Resize right sidebar"
+            onpointerdown={(e) => startResize(e, "right")} ondblclick={() => app.setRightSidebarW(320, true)}></div>
+          <aside class="right" style:width="{rightW}px" data-part="side-panel"><RightPanel /></aside>
+          </div>
+        {/if}
+      </div>
+      {#if showBar}
+        <div class="barslot" transition:slide={{ duration: 250 }}><PlayerBar /></div>
+      {/if}
+      {#if app.view === "home" && !app.onboarding && !app.splash}
+        <CoachMark
+          storageKey="sylabl.guide.home_v1"
+          delay={700}
+          paused={app.settingsOpen}
+          steps={[
+            { selector: '[data-guide="search"]', titleKey: "guide.search.title", bodyKey: "guide.search.body", placement: "bottom" },
+            { selector: '[data-part="sidebar"] [data-item="library"]', titleKey: "guide.library.title", bodyKey: "guide.library.body", placement: "right" },
+            { selector: '[data-part="player-bar"]', titleKey: "guide.bar.title", bodyKey: "guide.bar.body", placement: "top" },
+            { selector: '[data-part="sidebar"] button.turn', titleKey: "guide.settings.title", bodyKey: "guide.settings.body", placement: "right" },
+          ]}
+        />
+      {/if}
+      <OfflineBar />
+    </div>
+    {#if app.settingsOpen}<SettingsModal />{/if}
+  {/if}
+  <VideoHost />
+  <Overlays />
+  <Toasts />
+  <TooltipLayer />
+  {#if app.outdated}<Outdated />{:else if app.update && app.updatePromptOpen && !app.settingsOpen}<UpdatePrompt />{/if}
+  {#if app.playbackHelp}<PlaybackHelp />{/if}
+{/if}
+{#if restarting.on && !share && !mini}<Restarting />{/if}
+
+<style>
+  .root { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; transition: opacity .2s ease-out, filter .18s ease-out; }
+  .root.resizing .main, .root.resizing .right, .root.resizing :global(nav.sb) { pointer-events: none; }
+  /* Blur the background UI directly so WebView2 never drops backdrop-filter after transitions settle. */
+  .root.dim { pointer-events: none; filter: blur(14px) saturate(1.1); }
+  .mini-err { margin: 0; padding: 10px 12px; border-radius: 12px; background: #141414; color: var(--text); font-size: calc(11px * var(--k)); }
+  .body { flex: 1; min-height: 0; display: flex; gap: var(--gap); padding: 0 var(--gap); }
+  .body.with-bar { margin-bottom: calc(-1 * var(--gap)); }
+  .side, .rside { flex: none; display: flex; gap: var(--gap); min-height: 0; }
+  /* The sidebar keeps its inner edge while the column grows, so it slides in. */
+  .side { justify-content: flex-end; }
+  .body.flip .side, .body.flip .rside { flex-direction: row-reverse; }
+  .side > :global(nav) { padding-bottom: calc(12px + var(--gap)); }
+  .main { position: relative; flex: 1; min-width: 0; height: 100%; }
+  .right { flex: none; width: 320px; height: 100%; padding: var(--gap) 0 var(--gap); overflow: hidden; }
+  .sash { position: relative; flex: none; width: 10px; margin: 12px -10px; z-index: 20; cursor: col-resize; touch-action: none; }
+  .sash.left { margin: 12px -5px 12px -15px; }
+  .body.flip { flex-direction: row-reverse; }
+  .body.flip .sash.left { margin: 12px -15px 12px -5px; }
+  .sash::after { content: ""; position: absolute; top: 50%; left: 50%; width: 2px; height: 36px; border-radius: 2px; background: rgba(255, 255, 255, .24); opacity: 0; transform: translate(-50%, -50%) scaleY(.75); transition: opacity .15s ease-out, transform .15s ease-out, background-color .15s ease-out, height .15s ease-out; }
+  .sash:hover::after, .sash.on::after { opacity: 1; transform: translate(-50%, -50%) scaleY(1); }
+  .sash.on::after { height: 56px; background: var(--accent); }
+  .barslot { flex: none; padding: var(--gap); }
+  /* Short windows: only the sidebar reaches the bottom and only the player's
+     sidebar side is shortened, so the bar sits beside it. The page and the
+     queue still stop above the player, like in a tall window. */
+  .root.tight .body.with-bar { margin-bottom: calc(-1 * (var(--player-h) + 2 * var(--gap))); }
+  .root.tight .main, .root.tight .right { padding-bottom: calc(var(--player-h) + 2 * var(--gap)); }
+  .root.tight .barslot { margin-left: calc(var(--side-w) + var(--gap)); }
+  .root.tight.flip .barslot { margin-left: 0; margin-right: calc(var(--side-w) + var(--gap)); }
+
+  .fatal { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+  .ftb { flex: none; height: var(--titlebar-h); padding: 0 8px 0 18px; display: flex; align-items: center; gap: 4px; }
+  .ftb.mac { padding-left: 84px; }
+  .ftb .logo { display: inline-flex; align-items: center; }
+  .ftb .sp { flex: 1; }
+  .ftb .wb { width: 34px; height: 28px; border-radius: 6px; display: grid; place-items: center; color: var(--dim); transition: background-color .12s, color .12s; }
+  .ftb .wb:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
+  .ftb .wb.close:hover { background: #c42b1c; color: #fff; }
+  .fbody { flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 16px; }
+</style>

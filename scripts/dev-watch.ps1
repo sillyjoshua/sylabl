@@ -1,4 +1,4 @@
-# Live preview for development: rebuilds Glyph when sources change and
+# Live preview for development: rebuilds Sylabl when sources change and
 # restarts the app, but only after a successful build (a broken build keeps
 # the last good version running).
 #
@@ -11,11 +11,11 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $env:PATH = "$HOME\.cargo\bin;$env:PATH"
 $env:CARGO_TARGET_DIR = Join-Path $root 'target'
-$exe = Join-Path $env:CARGO_TARGET_DIR 'debug\glyph.exe'
+$exe = Join-Path $env:CARGO_TARGET_DIR 'debug\sylabl.exe'
 # The preview runs from a copy, so builds (ours and anyone else's) can always
-# overwrite glyph.exe while the preview stays open.
-$preview = Join-Path $env:CARGO_TARGET_DIR 'debug\glyph-run.exe'
-$watch = @('crates', 'glyph-ui\src', 'assets', '.cargo', 'Cargo.toml', 'Cargo.lock')
+# overwrite sylabl.exe while the preview stays open.
+$preview = Join-Path $env:CARGO_TARGET_DIR 'debug\sylabl-run.exe'
+$watch = @('crates', 'sylabl-ui\src', 'assets', '.cargo', 'Cargo.toml', 'Cargo.lock')
 
 function Get-Stamp {
     # Only look at files git reports as changed: a full directory walk is
@@ -28,15 +28,15 @@ function Get-Stamp {
     "$(git -C $root rev-parse HEAD)|$(($times | Measure-Object -Maximum).Maximum)|$($changed.Count)"
 }
 
-function Start-Glyph {
+function Start-Sylabl {
     & (Join-Path $PSScriptRoot 'run-dev.ps1') -NoBuild
 }
 
 function Invoke-Build {
     Write-Host ("[{0:HH:mm:ss}] building..." -f (Get-Date)) -ForegroundColor DarkGray
-    npm --prefix (Join-Path $root 'glyph-ui') run build
+    npm --prefix (Join-Path $root 'sylabl-ui') run build
     if ($LASTEXITCODE -ne 0) { return $false }
-    cargo build -p glyph-tauri 2>&1 | Select-String -Pattern '^(error|warning: unused)|-->|Finished' |
+    cargo build -p sylabl-tauri 2>&1 | Select-String -Pattern '^(error|warning: unused)|-->|Finished' |
         ForEach-Object { Write-Host $_ }
     return ($LASTEXITCODE -eq 0)
 }
@@ -55,10 +55,10 @@ while ($true) {
         catch { Write-Warning "Build cleanup failed: $($_.Exception.Message)" }
         $lastCleanup = [DateTime]::UtcNow
         if ($built) {
-            Start-Glyph
+            Start-Sylabl
         } else {
             Write-Host ("[{0:HH:mm:ss}] build failed, keeping the last good version" -f (Get-Date)) -ForegroundColor Yellow
-            if (-not (Get-Process glyph-run -ErrorAction SilentlyContinue) -and (Test-Path $preview)) {
+            if (-not (Get-Process sylabl-run -ErrorAction SilentlyContinue) -and (Test-Path $preview)) {
                 Start-Process -FilePath $preview -WorkingDirectory $root -WindowStyle Normal | Out-Null
             }
         }

@@ -13,7 +13,7 @@ updates:
           - "patch"
 
   - package-ecosystem: "npm"
-    directory: "/glyph-ui"
+    directory: "/sylabl-ui"
     schedule:
       interval: "weekly"
 

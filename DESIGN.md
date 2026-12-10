@@ -1,11 +1,11 @@
-# Glyph design
+# Sylabl design
 
 Rules for every screen of the desktop app. Reference look: Liner
 (screenshots in `../docs/refs/`). When in doubt, compare against them.
 
 ## The app is alive
 
-Glyph should feel animated, never static. Nothing appears, disappears or
+Sylabl should feel animated, never static. Nothing appears, disappears or
 moves in a single frame.
 
 - **Things move, they don't jump.** Panels slide in and out (queue, player
@@ -14,7 +14,7 @@ moves in a single frame.
   order changes.
 - **Every press answers.** Buttons give feedback on click: transport
   controls shrink a little and spring back, toggles pop and fill, and icons
-  that change state (`Icon.svelte`) morph smoothly from the old glyph into the
+  that change state (`Icon.svelte`) morph smoothly from the old sylabl into the
   new one.
 - **Text arrives.** Titles and labels decode in from ASCII noise; covers
   rise out of an ASCII shimmer while they load.
@@ -53,7 +53,7 @@ and register any running animation in the app's frame loop
   are written normally (no `text-transform: uppercase`, no `.toUpperCase()`
   for display text, no wide letter-spacing). Only short forms (API, MP3, EQ),
   codes the user types and key names stay upper case.
-- Everything else is a normal polished desktop UI: Glyph's own round icons
+- Everything else is a normal polished desktop UI: Sylabl's own round icons
   (`docs/ICONS.md`), Inter, small sizes (about 13.5 px body).
 - One accent colour, the pink. Text stays readable on the glow.
 - Toggleable things show their state in the icon itself: filled when on.

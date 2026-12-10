@@ -11,9 +11,9 @@ function Test-BuildActive {
 }
 if (Test-BuildActive) { Write-Host 'Cleanup deferred: compiler/build is running.'; return }
 $running=@()
-foreach ($proc in @(Get-Process -Name 'glyph*' -ErrorAction SilentlyContinue)) {
-    try { $path=$proc.Path } catch { Write-Host 'Cleanup deferred: cannot inspect a Glyph process.'; return }
-    if (-not $path) { Write-Host 'Cleanup deferred: unknown Glyph executable path.'; return }
+foreach ($proc in @(Get-Process -Name 'sylabl*' -ErrorAction SilentlyContinue)) {
+    try { $path=$proc.Path } catch { Write-Host 'Cleanup deferred: cannot inspect a Sylabl process.'; return }
+    if (-not $path) { Write-Host 'Cleanup deferred: unknown Sylabl executable path.'; return }
     $running += [IO.Path]::GetFullPath($path)
 }
 function Assert-OwnedPath([string]$Path) {
@@ -65,12 +65,12 @@ foreach ($dir in @(Get-ChildItem -LiteralPath $target -Directory -Force)) {
 foreach ($profileDir in $profiles) {
     $profileDir=Assert-OwnedPath $profileDir
     # Stable runtime copy is overwritten in place; obsolete preview copies go away.
-    Remove-OldOutput (Join-Path $profileDir 'glyph-preview.exe')
+    Remove-OldOutput (Join-Path $profileDir 'sylabl-preview.exe')
     # Retain the newest executable for each Cargo hash family, plus recent outputs.
     $deps=Join-Path $profileDir 'deps'
     if (-not (Test-Path -LiteralPath $deps)) { continue }
     $deps=Assert-OwnedPath $deps
-    $executables=@(Get-ChildItem -LiteralPath $deps -File -Filter '*.exe' | Where-Object { $_.Name -match '^glyph(?:[_-][a-z_]+)?-[0-9a-f]+\.exe$' })
+    $executables=@(Get-ChildItem -LiteralPath $deps -File -Filter '*.exe' | Where-Object { $_.Name -match '^sylabl(?:[_-][a-z_]+)?-[0-9a-f]+\.exe$' })
     foreach ($group in @($executables | Group-Object { $_.BaseName -replace '-[0-9a-f]+$','' })) {
         foreach ($old in @($group.Group | Sort-Object LastWriteTimeUtc -Descending | Select-Object -Skip 1)) {
             if ($old.LastWriteTimeUtc -lt $cutoff) {
@@ -90,7 +90,7 @@ if (Test-Path -LiteralPath $timings) {
 # for $UnusedDays days (each build reads the fingerprint of every crate it
 # uses, even unchanged ones), then the least recently used ones while target
 # is above $MaxSizeGB. cargo-sweep only deletes inside target.
-$sweepStamp=Join-Path $target '.glyph-sweep'
+$sweepStamp=Join-Path $target '.sylabl-sweep'
 $dryRun=[bool]($Plan -or $WhatIfPreference)
 $due=$dryRun -or -not (Test-Path -LiteralPath $sweepStamp) -or (Get-Item -LiteralPath $sweepStamp).LastWriteTimeUtc -lt [DateTime]::UtcNow.AddDays(-1)
 if ($due) {

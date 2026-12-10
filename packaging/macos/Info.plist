@@ -2,11 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Glyph</string>
-  <key>CFBundleDisplayName</key><string>Glyph</string>
-  <key>CFBundleIdentifier</key><string>com.glyphmusic.glyph</string>
-  <key>CFBundleExecutable</key><string>glyph</string>
-  <key>CFBundleIconFile</key><string>glyph.icns</string>
+  <key>CFBundleName</key><string>Sylabl</string>
+  <key>CFBundleDisplayName</key><string>Sylabl</string>
+  <key>CFBundleIdentifier</key><string>com.sillyjoshua.sylabl</string>
+  <key>CFBundleExecutable</key><string>sylabl</string>
+  <key>CFBundleIconFile</key><string>sylabl.icns</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>@VERSION@</string>
   <key>CFBundleVersion</key><string>@VERSION@</string>
@@ -32,8 +32,8 @@
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
-      <key>CFBundleURLName</key><string>Glyph links</string>
-      <key>CFBundleURLSchemes</key><array><string>glyph</string></array>
+      <key>CFBundleURLName</key><string>Sylabl links</string>
+      <key>CFBundleURLSchemes</key><array><string>sylabl</string></array>
     </dict>
   </array>
 </dict>

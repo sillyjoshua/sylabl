@@ -1,5 +1,5 @@
-"""Turns Glyph's UI icons (assets/icons/ui/*.svg) into Android vector drawables
-for the watch app (mobile/glyph-wear). Run: python scripts/wear_icons.py
+"""Turns Sylabl's UI icons (assets/icons/ui/*.svg) into Android vector drawables
+for the watch app (mobile/sylabl-wear). Run: python scripts/wear_icons.py
 Handles the shapes the icon set uses: path, rect (with rx), circle."""
 import re
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "icons" / "ui"
-OUT = ROOT / "mobile" / "glyph-wear" / "app" / "src" / "main" / "res" / "drawable"
+OUT = ROOT / "mobile" / "sylabl-wear" / "app" / "src" / "main" / "res" / "drawable"
 
 ICONS = [
     "play", "pause", "skip-forward", "skip-back", "volume-2", "volume-x", "smartphone",

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Liked Songs widget (2 x 2): one-tap start for Liked Songs
-     (GlyphWidget.Liked, GlyphWidgets). -->
+     (SylablWidget.Liked, SylablWidgets). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"

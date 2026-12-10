@@ -1,15 +1,15 @@
 # Measures process creation -> native main window; not network/home-feed readiness.
 [CmdletBinding()]
 param(
-    [string]$Executable = 'target/debug/glyph.exe',
+    [string]$Executable = 'target/debug/sylabl.exe',
     [ValidateRange(1,20)][int]$Runs = 3
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $candidate = if ([IO.Path]::IsPathRooted($Executable)) { $Executable } else { Join-Path $root $Executable }
 $exe = (Resolve-Path -LiteralPath $candidate).Path
-if (Get-Process -Name 'glyph*' -ErrorAction SilentlyContinue) {
-    throw 'Close Glyph before measuring; single-instance forwarding invalidates startup results.'
+if (Get-Process -Name 'sylabl*' -ErrorAction SilentlyContinue) {
+    throw 'Close Sylabl before measuring; single-instance forwarding invalidates startup results.'
 }
 $logs = Join-Path $root 'target/startup-timings'
 $null = New-Item -ItemType Directory -Path $logs -Force
@@ -22,7 +22,7 @@ $results = for ($i = 1; $i -le $Runs; $i++) {
             $process.Refresh()
         } while (-not $process.HasExited -and $process.MainWindowHandle -eq 0 -and $timer.Elapsed.TotalSeconds -lt 30)
         $timer.Stop()
-        if ($process.HasExited -or $process.MainWindowHandle -eq 0) { throw 'Glyph failed to open a window within 30 seconds.' }
+        if ($process.HasExited -or $process.MainWindowHandle -eq 0) { throw 'Sylabl failed to open a window within 30 seconds.' }
         [pscustomobject]@{ Run = $i; WindowMs = [math]::Round($timer.Elapsed.TotalMilliseconds, 1) }
         Start-Sleep -Seconds 4
     } finally {

@@ -1,19 +1,19 @@
 [workspace]
 resolver = "2"
-members = ["crates/glyph-errors", "crates/glyph-protocol", "crates/glyph-core", "crates/glyph-audio", "crates/glyph-app", "crates/glyph-android", "crates/glyph-tauri"]
+members = ["crates/sylabl-errors", "crates/sylabl-protocol", "crates/sylabl-core", "crates/sylabl-audio", "crates/sylabl-app", "crates/sylabl-android", "crates/sylabl-tauri"]
 
 [workspace.package]
 version = "0.17.4"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/glyphmusic/apps"
+repository = "https://github.com/sillyjoshua/sylabl"
 
 [workspace.dependencies]
-glyph-errors = { path = "crates/glyph-errors" }
-glyph-protocol = { path = "crates/glyph-protocol" }
-glyph-core = { path = "crates/glyph-core" }
-glyph-audio = { path = "crates/glyph-audio" }
-glyph-app = { path = "crates/glyph-app" }
+sylabl-errors = { path = "crates/sylabl-errors" }
+sylabl-protocol = { path = "crates/sylabl-protocol" }
+sylabl-core = { path = "crates/sylabl-core" }
+sylabl-audio = { path = "crates/sylabl-audio" }
+sylabl-app = { path = "crates/sylabl-app" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 anyhow = "1"
@@ -42,13 +42,13 @@ opt-level = 3
 debug = false
 
 # Omit debug tables for the desktop app during normal UI/backend iteration.
-# Opt back in with --config 'profile.dev.package.glyph-tauri.debug=1'.
-[profile.dev.package.glyph-tauri]
+# Opt back in with --config 'profile.dev.package.sylabl-tauri.debug=1'.
+[profile.dev.package.sylabl-tauri]
 debug = false
 
 # Local test builds: release speed for the app, but no LTO, parallel
 # codegen and incremental rebuilds, so an edit rebuilds in a fraction of the
-# time. `cargo build --profile fast -p glyph-tauri` -> target/fast/glyph.exe. Ship with release.
+# time. `cargo build --profile fast -p sylabl-tauri` -> target/fast/sylabl.exe. Ship with release.
 [profile.fast]
 inherits = "release"
 # `false` still permits local ThinLTO; `off` fully disables it for iteration.

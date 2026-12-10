@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Cover widget (2 x 2): the song's cover with play and next
-     (GlyphWidget.Cover, GlyphWidgets). -->
+     (SylablWidget.Cover, SylablWidgets). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"

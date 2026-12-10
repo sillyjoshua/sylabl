@@ -416,7 +416,7 @@ impl AacDecoder {
     }
 }
 
-/// Glyph patch: AAC writes its elements in AAC order (centre first, LFE
+/// Sylabl patch: AAC writes its elements in AAC order (centre first, LFE
 /// last); the output buffer follows symphonia's channel-bit order (front
 /// left, front right, centre, LFE, ...). Maps the first channel of an element
 /// (`aac`, its index in AAC order) to its place in the buffer. Every pair

@@ -1,6 +1,6 @@
 # Accounts & sync (design, approved 17.10.2026)
 
-Optional. Without an account Glyph works exactly as today: the library stays in
+Optional. Without an account Sylabl works exactly as today: the library stays in
 `library.json` on the device. With an account the same library follows the user
 to every signed-in device (desktop now, Android/iOS later). Everything runs on
 the existing Cloudflare Worker (`server.glyphmusic.workers.dev`); no other
@@ -10,10 +10,10 @@ service is needed.
 
 | Thing | Rule |
 | --- | --- |
-| Handle | `@name`, 3-20 chars `[a-z0-9_]`, stored lowercase, unique. First come, first served. A short reserved list (`glyph`, `admin`, `support`, ...) is refused. Changeable once per 30 days; a released handle stays blocked for 30 days so nobody can impersonate the old owner. |
-| Sign-in | **Handle + password** (in the app and on the login page) or **passkeys** (WebAuthn, ES256/RS256). The device derives `key = Argon2id(password, salt)` (19 MiB, t=2, p=1, 32 bytes, `glyph_protocol::password_kdf`); the server stores the salt and SHA-256 of the key only, so the password never reaches it and the Worker stays within the free-plan CPU limit. Passkeys store only the public key. Either method can be added later from Settings -> Account. |
+| Handle | `@name`, 3-20 chars `[a-z0-9_]`, stored lowercase, unique. First come, first served. A short reserved list (`sylabl`, `admin`, `support`, ...) is refused. Changeable once per 30 days; a released handle stays blocked for 30 days so nobody can impersonate the old owner. |
+| Sign-in | **Handle + password** (in the app and on the login page) or **passkeys** (WebAuthn, ES256/RS256). The device derives `key = Argon2id(password, salt)` (19 MiB, t=2, p=1, 32 bytes, `sylabl_protocol::password_kdf`); the server stores the salt and SHA-256 of the key only, so the password never reaches it and the Worker stays within the free-plan CPU limit. Passkeys store only the public key. Either method can be added later from Settings -> Account. |
 | Second device | **Pairing code** (device-code flow): the new device shows `K7PX-2QMD`, an already signed-in device approves it under Settings -> Account. Works on Linux without any passkey support. |
-| Recovery | One recovery code (`glyph-rc-...`, 128 bit) shown once at sign-up, stored only as a hash. Passkeys from iCloud/Google Password Manager also survive a lost device. |
+| Recovery | One recovery code (`sylabl-rc-...`, 128 bit) shown once at sign-up, stored only as a hash. Passkeys from iCloud/Google Password Manager also survive a lost device. |
 | Email magic link | Optional, off by default. Only if Cloudflare Email Service (send to any address) is enabled on the account; then the address is stored for sign-in only. Not part of v1. |
 | Tokens | Per device: access token (1 h) + refresh token (90 days, rotated on every use; an old one stops working). Both are random 32 bytes; the server stores SHA-256 hashes only. The app keeps the refresh token in the OS keychain (file in the data folder where there is none), the access token only in memory. |
 
@@ -125,7 +125,7 @@ item, deletions are tombstones.
 | `device_download` | request id | `{id, target, from, tracks, at}`: "Download on another device" sent while the target (an account device id) was offline or busy. The target downloads the songs at its next sync and removes the item. When the target is online, the songs go straight to it as a playback `download` command instead. |
 | `setting` | name | small JSON (later: theme, sources order) |
 
-Wire format (`glyph-protocol`, all new fields optional so old clients ignore them):
+Wire format (`sylabl-protocol`, all new fields optional so old clients ignore them):
 
 ```json
 { "kind": "liked", "key": "audius:Abc12", "value": { ...Track... },
@@ -195,7 +195,7 @@ continues independently.
 
 ### Settings and API keys (17.10.2026)
 
-`glyph-core/src/settings_sync.rs`. Settings sync as `setting` items, one per
+`sylabl-core/src/settings_sync.rs`. Settings sync as `setting` items, one per
 section (`general` language, `providers` enabled/priority/YouTube budget,
 `visuals`, `updates`, `integrations` Discord presence, `audio` without the
 output device, `player` shuffle/repeat/queue), last writer wins per section.
@@ -222,7 +222,7 @@ that it was used.
 
 ### 5a. End-to-end encryption (23.10.2026)
 
-`glyph-core/src/e2e.rs` (keys), `e2e_sync.rs` (wire form), `account.rs`
+`sylabl-core/src/e2e.rs` (keys), `e2e_sync.rs` (wire form), `account.rs`
 (`settle_keys`). Goal: the server stores the library without being able to
 read it, and the user does nothing they did not do before.
 
@@ -239,7 +239,7 @@ read it, and the user does nothing they did not do before.
   device; `pair:<code>` = the data key for a paired device.
 * **Password copy** (`main.pw`): the data key wrapped with
   `Argon2id(password, sha256("glyph-vault-v2:" + account_id)[..16])`, 64 MiB,
-  t=3, Argon2 secret `glyph-vault-v2` (`glyph_protocol::vault_kdf`). Different
+  t=3, Argon2 secret `glyph-vault-v2` (`sylabl_protocol::vault_kdf`). Different
   parameters and secret than sign-in, so no sign-in salt makes the two equal.
   The apps also refuse sign-in salts that are not 16 bytes and raise an alarm
   when a salt equals a data-key salt.
@@ -273,7 +273,7 @@ read it, and the user does nothing they did not do before.
 
 ### 5b. Transparency (23.10.2026)
 
-Settings › Server › Transparency (`glyph-core/src/privacy.rs`) lists, per area,
+Settings › Server › Transparency (`sylabl-core/src/privacy.rs`) lists, per area,
 what the current server can see. The list is built from what this app sends,
 never from what the server says about itself. Notices (`privacy-events.json`,
 per server, last 100) record alarms (a suspicious or invalid sign-in salt,
@@ -337,7 +337,7 @@ Delete account: Settings -> Account -> Delete (type the handle to confirm) ->
 R2 folder in one go; the handle is held for 30 days. `GET /v1/sync/export` gives a
 JSON copy before that, including the taste profile (`taste`, `taste_track`,
 `taste_artist`, `taste_version` items) while the server Taste engine is on;
-Settings -> Playback -> Taste file imports it again (or a `glyph-taste.json`).
+Settings -> Playback -> Taste file imports it again (or a `sylabl-taste.json`).
 Local-only Taste keeps these items on the device and pushes what changed once
 the server engine is turned back on. The local library on each device stays.
 
@@ -359,14 +359,14 @@ accounts only on the Worker; the native binary answers `/v1/account/*` with 404 
 
 ## 10. Build plan (v1)
 
-1. `glyph-protocol`: account, device and sync types (optional fields).
+1. `sylabl-protocol`: account, device and sync types (optional fields).
 2. `glyph-server-core`: `accounts` module with an `AccountStore` trait, an in-memory
    store for tests, WebAuthn ES256 verification (`p256`, `ciborium`), token logic,
    LWW merge, cover cache, routes. Unit tests for every rule above.
 3. `glyph-server-worker`: D1 implementation of `AccountStore`, R2 cover store, SQL
    migration in `migrations/0001_accounts.sql`, the login page; `[[d1_databases]]`
    and `[[r2_buckets]]` commented in `wrangler.toml` until they exist.
-4. `glyph-core`: account + sync client in `server_client.rs`, outbox and merge in
+4. `sylabl-core`: account + sync client in `server_client.rs`, outbox and merge in
    a new `sync.rs`, tokens in the OS keychain.
 5. App: Settings -> Account (sign in, handle, devices with remove, 5/10 limit,
    pairing code approve, sign out, delete), EN/DE/RU strings.
@@ -382,8 +382,8 @@ Built, tested, not deployed:
   tokens, LWW sync, cover cache, login page), D1/R2 adapters in
   `glyph-server-worker/src/accounts.rs`, schema in
   `glyph-server-worker/migrations/0001_accounts.sql`.
-* App: `glyph-core/src/account.rs` (session, keychain, sync round),
-  `glyph-core/src/sync.rs` (snapshot/diff/apply), account calls in
+* App: `sylabl-core/src/account.rs` (session, keychain, sync round),
+  `sylabl-core/src/sync.rs` (snapshot/diff/apply), account calls in
   `server_client.rs`, Settings -> Account in `src/ui/account.rs`.
 * Accounts switch on only when the Worker has the `GLYPH_DB` binding and
   `PUBLIC_ORIGIN`; covers additionally need `GLYPH_COVERS`. Until then

@@ -2,7 +2,7 @@
 # caches from its own tag or from main, so release.yml and android.yml
 # (save-if: false on tags) restore what this workflow saves on main.
 # rust-cache stores only the compiled dependencies (Tauri, codecs, tokio, ...),
-# which take most of the build time; Glyph's own crates are rebuilt per release.
+# which take most of the build time; Sylabl's own crates are rebuilt per release.
 # Matrix, packages, toolchain and env must match release.yml, or the keys differ.
 name: Release cache
 
@@ -60,14 +60,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: glyph-ui/package-lock.json
+          cache-dependency-path: sylabl-ui/package-lock.json
       - name: Build UI
         run: |
-          npm --prefix glyph-ui ci
-          npm --prefix glyph-ui run build
+          npm --prefix sylabl-ui ci
+          npm --prefix sylabl-ui run build
       # Same command as release.yml so the dependencies get identical features.
       - name: Build
-        run: cargo build --release -p glyph-tauri --target ${{ matrix.target }}
+        run: cargo build --release -p sylabl-tauri --target ${{ matrix.target }}
 
   android:
     uses: ./.github/workflows/android.yml

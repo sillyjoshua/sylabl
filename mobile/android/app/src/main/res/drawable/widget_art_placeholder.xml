@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Widget cover before a song's cover is known: a dark rounded square with
-     the Glyph logo. The size only gives it a square shape. -->
+     the Sylabl logo. The size only gives it a square shape. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">

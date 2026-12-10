@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sylabl_bg">#FF030303</color>
+    <color name="sylabl_accent">#FFFF5FD2</color>
+
+    <style name="Theme.Sylabl" parent="android:Theme.DeviceDefault">
+        <item name="android:windowBackground">@color/sylabl_bg</item>
+        <item name="android:colorAccent">@color/sylabl_accent</item>
+    </style>
+
+    <style name="Theme.Sylabl.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/sylabl_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.Sylabl</item>
+    </style>
+</resources>

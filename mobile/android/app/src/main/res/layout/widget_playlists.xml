@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Playlists widget (4 x 2): quick search plus Liked Songs and up to three playlists
-     (GlyphWidget.Playlists, GlyphWidgets). -->
+     (SylablWidget.Playlists, SylablWidgets). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -19,7 +19,7 @@
             android:layout_width="16dp"
             android:layout_height="16dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_stat_glyph" />
+            android:src="@drawable/ic_stat_sylabl" />
 
         <TextView
             android:layout_width="0dp"

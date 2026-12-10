@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-    Promote a published glyph-apps release to the Stable channel.
+    Promote a published sylabl-apps release to the Stable channel.
 .DESCRIPTION
-    Marks the GitHub release on glyphmusic/apps as Latest (non-prerelease) and
+    Marks the GitHub release on sillyjoshua/sylabl as Latest (non-prerelease) and
     updates `stable_app_version` in the remote Cloudflare D1 `server_settings`
     table so `api.glyph.my/v1/health` advertises the new stable version.
 .EXAMPLE
@@ -20,8 +20,8 @@ $ver = $Version.TrimStart('v')
 $tag = "v$ver"
 $workerDir = Join-Path $PSScriptRoot '..\..\glyph-server\crates\glyph-server-worker'
 
-Write-Host "1/2 Marking $tag as Latest (stable) on glyphmusic/apps..."
-gh release edit $tag --repo glyphmusic/apps --prerelease=false --latest
+Write-Host "1/2 Marking $tag as Latest (stable) on sillyjoshua/sylabl..."
+gh release edit $tag --repo sillyjoshua/sylabl --prerelease=false --latest
 if ($LASTEXITCODE -ne 0) { throw "gh release edit failed" }
 
 Write-Host "2/2 Updating stable_app_version to $ver in remote D1 (server_settings)..."

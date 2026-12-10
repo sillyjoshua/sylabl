@@ -4,7 +4,7 @@
 #   ./scripts/build-android.ps1 -Abi arm64-v8a  # phone
 #   ./scripts/build-android.ps1 -Release -Run
 #   ./scripts/build-android.ps1 -Abi arm64-v8a -Fast  # release APK, Rust without LTO (test builds)
-#   ./scripts/build-android.ps1 -Abi arm64-v8a -Test  # "Glyph Test" app (app.glyph.test) on debug.glyph.my
+#   ./scripts/build-android.ps1 -Abi arm64-v8a -Test  # "Sylabl Test" app (app.sylabl.test) on debug.glyph.my
 param(
     [string[]]$Abi = @("x86_64"),
     [switch]$Release,
@@ -16,12 +16,12 @@ param(
 # test copy (debug.glyph.my, Worker `server-debug`), Rust and UI alike.
 # Only test builds carry the key the test server asks for.
 if ($Test) {
-    $Fast = $true; $env:GLYPH_DEBUG = "1"; $env:VITE_GLYPH_DEBUG = "1"
-    $keyFile = Join-Path $env:USERPROFILE ".config\glyph\debug-access-token"
+    $Fast = $true; $env:SYLABL_DEBUG = "1"; $env:VITE_SYLABL_DEBUG = "1"
+    $keyFile = Join-Path $env:USERPROFILE ".config\sylabl\debug-access-token"
     if (-not (Test-Path $keyFile)) { throw "missing $keyFile (the test server's access key)" }
-    $env:GLYPH_DEBUG_TOKEN = (Get-Content $keyFile -Raw).Trim()
+    $env:SYLABL_DEBUG_TOKEN = (Get-Content $keyFile -Raw).Trim()
 }
-else { Remove-Item Env:GLYPH_DEBUG, Env:VITE_GLYPH_DEBUG, Env:GLYPH_DEBUG_TOKEN -ErrorAction SilentlyContinue }
+else { Remove-Item Env:SYLABL_DEBUG, Env:VITE_SYLABL_DEBUG, Env:SYLABL_DEBUG_TOKEN -ErrorAction SilentlyContinue }
 if ($Fast) { $Release = $true }
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
@@ -52,15 +52,15 @@ $jni = Join-Path $android "app\src\main\jniLibs"
 $targets = $Abi | ForEach-Object { @("-t", $_) }
 Push-Location $root
 try {
-    npm --prefix (Join-Path $root "glyph-ui") run build
-    if ($LASTEXITCODE -ne 0) { throw "glyph-ui build failed" }
+    npm --prefix (Join-Path $root "sylabl-ui") run build
+    if ($LASTEXITCODE -ne 0) { throw "sylabl-ui build failed" }
     # Written out per branch: PowerShell mangles a splatted "--release".
     if ($Fast) {
-        & cargo ndk @targets -P 26 -o $jni build -p glyph-android --profile fast
+        & cargo ndk @targets -P 26 -o $jni build -p sylabl-android --profile fast
     } elseif ($Release) {
-        & cargo ndk @targets -P 26 -o $jni build -p glyph-android --release
+        & cargo ndk @targets -P 26 -o $jni build -p sylabl-android --release
     } else {
-        & cargo ndk @targets -P 26 -o $jni build -p glyph-android
+        & cargo ndk @targets -P 26 -o $jni build -p sylabl-android
     }
     if ($LASTEXITCODE -ne 0) { throw "cargo ndk failed" }
 } finally { Pop-Location }
@@ -75,7 +75,7 @@ try {
         $variant = if ($Test) { "preview" } elseif ($Release) { "release" } else { "debug" }
         $apk = Get-ChildItem "app\build\outputs\apk\$variant\*.apk" | Select-Object -First 1
         & $adb install -r $apk.FullName
-        $id = if ($Test) { "app.glyph.test" } else { "app.glyph" }
-        & $adb shell am start -n "$id/app.glyph.MainActivity"
+        $id = if ($Test) { "app.sylabl.test" } else { "app.sylabl" }
+        & $adb shell am start -n "$id/app.sylabl.MainActivity"
     }
 } finally { Pop-Location }

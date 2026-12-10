@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Rebranded the app and codebase from Glyph to Sylabl. Sylabl is a fork of Glyph, originally created by Mailo (@glyphmusic); the original project remains at https://github.com/glyphmusic/apps.
+- Upstream Glyph service domains (`glyph.my` and related endpoints) are intentionally kept so accounts, sync and status continue to work. Wire headers, encryption labels and plugin interfaces keep their Glyph values for compatibility, so existing accounts, encrypted settings and plugins keep working.
+
 ## 0.17.4 - 2026-12-09
 
 ### Added
@@ -24,11 +31,11 @@
 
 ### Added
 
-- Mobile & Web: Discord Rich Presence is now available in Settings > Integrations > Discord. By default it relays what you play through a running Glyph Desktop app on the same account (no Discord token required); optionally you can switch to Direct mode (at your own risk), sign in with Discord on Android or paste a token, and optionally store the token end-to-end encrypted in your Glyph account so Direct mode also works in the web player without copying the token again.
+- Mobile & Web: Discord Rich Presence is now available in Settings > Integrations > Discord. By default it relays what you play through a running Sylabl Desktop app on the same account (no Discord token required); optionally you can switch to Direct mode (at your own risk), sign in with Discord on Android or paste a token, and optionally store the token end-to-end encrypted in your Sylabl account so Direct mode also works in the web player without copying the token again.
 - Notification center: a bell at the top right lists playlist invites, people who want into or joined your Jam (with the Jam code to copy), AI assistants asking for access (allow or decline right there), people who joined your shared playlists, new releases (grouped into one row) and app updates; *View all* opens them as a page. You can hide the bell.
 - Invites to a shared playlist or a Jam open a pop-up to accept, with the playlist or Jam already open behind it. Names show with their profile picture and codes with a copy button, right in the text.
 - Sound menu: official versions show an icon each and how much longer or shorter they are than the original; the playing one is highlighted.
-- Plugin pages: no back button any more, a header with the plugin's name, its rows and its own content each in a card (tables, lists and buttons look like the rest of Glyph).
+- Plugin pages: no back button any more, a header with the plugin's name, its rows and its own content each in a card (tables, lists and buttons look like the rest of Sylabl).
 - Sidebar: pinned playlists show a small pin and sit apart from the recent ones. Right-click lets you pin a list to the sidebar or unpin it there.
 - Artist menu: clearer icons, and "Don't show this artist" is red as a whole, not only its icon.
 - Selecting songs: the bar is clearer. The count stands out, the actions are labelled buttons that only show once something is picked, and "Clear Liked Songs" only shows while nothing is picked. Same on phones.
@@ -41,7 +48,7 @@
 
 ### Fixed
 
-- Spatial audio: the surround icon now shows up. The Glyph server needs a while to check a song, and the app asked only once; now it asks again until the check is done.
+- Spatial audio: the surround icon now shows up. The Sylabl server needs a while to check a song, and the app asked only once; now it asks again until the check is done.
 - Creating an account in the web player: a name that is taken or reserved now says so, with the right error code, instead of "check the connection".
 
 ## 0.17.1 - 2026-12-09
@@ -64,7 +71,7 @@
 ### Fixed
 
 - The playlist tour no longer slides under the side bar or off the edge of a small window.
-- Windows: after installing an update, Glyph now starts again instead of showing an error. The new version waits until the old one has fully closed.
+- Windows: after installing an update, Sylabl now starts again instead of showing an error. The new version waits until the old one has fully closed.
 
 ## 0.17.0 - 2026-12-09
 
@@ -72,18 +79,18 @@
 
 - Playlists: invite people to edit a playlist with you (by link or by name), see who added each song, and search playlists others show on their profile.
 - Phone: pull down at the top of Home to refresh it.
-- Linux: every release now has an AppImage (`glyph-<version>-linux-x64.AppImage` and `-arm64`). It runs without installing and updates itself in place.
-- Linux: Flatpak files for Flathub (`packaging/flatpak`). Inside Flatpak, Glyph leaves updates to Flatpak and hides the start-with-computer option.
+- Linux: every release now has an AppImage (`sylabl-<version>-linux-x64.AppImage` and `-arm64`). It runs without installing and updates itself in place.
+- Linux: Flatpak files for Flathub (`packaging/flatpak`). Inside Flatpak, Sylabl leaves updates to Flatpak and hides the start-with-computer option.
 - Home: every card gets a small button next to play: like songs, save albums and mixes, follow artists.
 - Playlists show the day they were created, and a short guided tour explains a playlist the first time you open one.
 - Update window: a *Don't show this again* switch. Turn it back on in Settings > About.
-- Spatial audio: Glyph looks for real surround versions (5.1 / 7.1) of your songs in the background (the song's own video, or another upload of the same song) and plays them when Spatial is on. Songs that have one get an orbit icon next to the title. Settings say that not every song supports it.
+- Spatial audio: Sylabl looks for real surround versions (5.1 / 7.1) of your songs in the background (the song's own video, or another upload of the same song) and plays them when Spatial is on. Songs that have one get an orbit icon next to the title. Settings say that not every song supports it.
 
 ### Changed
 
-- Account: the device limit now counts only Glyph Music devices. Glyph Browser has its own, and the Glyph ID page none.
+- Account: the device limit now counts only Sylabl Music devices. Sylabl Browser has its own, and the Sylabl ID page none.
 - Feature guide: each tip now shows a short video recorded in the app instead of a drawn scene, with less text.
-- When the Glyph server refuses YouTube (403), YouTube plays on this device for 10 minutes, then Glyph asks the server again by itself.
+- When the Sylabl server refuses YouTube (403), YouTube plays on this device for 10 minutes, then Sylabl asks the server again by itself.
 
 ### Fixed
 
@@ -100,9 +107,9 @@
 - **Filters in the admin panel**: filter people (active today, admins, banned, restricted), Jam rooms (by age) and versions (stable, pre-release).
 - **Lists scroll while you drag**: hold a dragged song or row near the top or bottom edge (queue, playlists, profile and source order) and the list scrolls by itself, faster the closer you get.
 - **Service domain**: every link the app shows (About, Support, X, issues, docs, download, share links) and the update check now go through one site, `glyph.my` by default, which decides where each link leads. Change it only in `config.toml` (`service_domain`); it is separate from the server address.
-- **Temporary local mode during outages**: when status.glyph.my reports the Glyph server down, search, YouTube and recommendations run on this device for now; when only the Companion is down, just YouTube does. It switches back by itself once the part is up again. The mode mark at the top right (and the phone menu) shows an hourglass while this lasts.
+- **Temporary local mode during outages**: when status.glyph.my reports the Sylabl server down, search, YouTube and recommendations run on this device for now; when only the Companion is down, just YouTube does. It switches back by itself once the part is up again. The mode mark at the top right (and the phone menu) shows an hourglass while this lasts.
 - **See the whole artist photo on desktop**: a button at the top right of an artist page grows the photo to fill the page, like pulling it down on a phone. The button again, a click on the photo or Esc makes it small.
-- **Settings sync on the web too**: signed in, the web player now syncs settings with your account like the apps do: look and theme, language, sources, sound and equalizer, playback, sharing and privacy (for example "Count toward Glyph charts"). The background picture stays per device.
+- **Settings sync on the web too**: signed in, the web player now syncs settings with your account like the apps do: look and theme, language, sources, sound and equalizer, playback, sharing and privacy (for example "Count toward Sylabl charts"). The background picture stays per device.
 - **Vibration on the phone**: a short buzz when a swipe on a song reaches the point where it acts, when it adds the song to the queue or removes it, when you swipe to the next or previous song, and when holding something opens its menu. It follows the phone's own touch vibration setting.
 - **Create from the Library tab**: on the phone, hold the Library tab at the bottom to get the same menu as the + in Library (new playlist, new folder, and more).
 
@@ -120,7 +127,7 @@
 - **New icon for "Select songs"**: a checklist, so it no longer looks like "Add to Library" on the phone.
 - **Bigger video player**: in video mode on the computer the player now grows with the window instead of stopping at a fixed size.
 
-- **Test builds** (`scripts/build-android.ps1 -Test`, `scripts/build-desktop-test.ps1`): "Glyph Test" installs next to the normal app with its own data and icon and talks only to the test server `debug.glyph.my`.
+- **Test builds** (`scripts/build-android.ps1 -Test`, `scripts/build-desktop-test.ps1`): "Sylabl Test" installs next to the normal app with its own data and icon and talks only to the test server `debug.glyph.my`.
 
 ### Fixed
 
@@ -141,12 +148,12 @@
 ### Added
 
 - **Animated custom backgrounds (GIF, MP4, WebM)**: set a GIF, MP4, or WebM video as your custom background in Settings > Appearance alongside PNG, JPEG, and WebP pictures, with darken and blur controls.
-- **Opt out of Glyph charts**: Settings > Account now has a "Count toward Glyph charts" toggle that stops counting your listens and saved songs and removes your previous counts.
-- **Update prompt**: Glyph now shows a prompt when a new version is ready so you can update directly or choose Later.
+- **Opt out of Sylabl charts**: Settings > Account now has a "Count toward Sylabl charts" toggle that stops counting your listens and saved songs and removes your previous counts.
+- **Update prompt**: Sylabl now shows a prompt when a new version is ready so you can update directly or choose Later.
 
 ### Changed
 
-- **Search relevance feedback**: Glyph anonymously reports satisfied search picks so future search results rank better.
+- **Search relevance feedback**: Sylabl anonymously reports satisfied search picks so future search results rank better.
 - **Status, Jam, and lyrics polish**: improved live service status handling, Jam sync, and lyrics loading.
 
 ### Fixed
@@ -157,14 +164,14 @@
 
 ### Added
 
-- **Most played and most saved on Glyph**: Home now has two community sections showing the most played and most saved songs across all Glyph listeners (both signed-in and anonymous listeners are counted with a hashed id).
-- **New look with Figtree and filled icons**: Glyph now uses Figtree and filled icons by default, with options in Settings > Appearance to switch the font and icon style anytime.
+- **Most played and most saved on Sylabl**: Home now has two community sections showing the most played and most saved songs across all Sylabl listeners (both signed-in and anonymous listeners are counted with a hashed id).
+- **New look with Figtree and filled icons**: Sylabl now uses Figtree and filled icons by default, with options in Settings > Appearance to switch the font and icon style anytime.
 - **Discord Jam join button**: optionally share a join button in your Discord status while hosting a Jam.
 
 ### Changed
 
 - **Faster and cleaner "Good or not?" taste rating**: the Easy view on Your Taste now pre-warms upcoming songs (including the first card before it appears) so playback starts right away, skips unplayable songs automatically, and uses a compact two-column card layout with a seekable progress bar and keyboard shortcuts.
-- **Profile colour from banner or profile picture**: when no profile colour is picked, Glyph now automatically pulls one from your banner or profile picture. The colour picker in Settings > Account > Profile also offers direct options to pick the colour from your banner or profile picture.
+- **Profile colour from banner or profile picture**: when no profile colour is picked, Sylabl now automatically pulls one from your banner or profile picture. The colour picker in Settings > Account > Profile also offers direct options to pick the colour from your banner or profile picture.
 - **Smooth icon morph transitions**: when a button's icon changes state (such as play/pause, loading spinner to play/pause, repeat/repeat-1, mute/unmute, copy/check, or outline-to-fill toggles like like and queue), the old icon smoothly morphs into the new one instead of swapping in a single frame. Button press/pop feedback is also calmer, and floating toolbars/menus (like the Now Playing dock, mode switch, lyrics controls and popovers) smoothly animate their size when items appear or hide. Respects reduced motion and performance mode.
 - **Better "Not the right one?" version picker**: listen to other versions, scrub through them and switch immediately.
 
@@ -172,14 +179,14 @@
 
 ### Added
 
-- **Plugins can add their own content to Glyph**: a plugin can now show its own buttons, cards and small forms in fixed places: on Home, in the sidebar, in the player bar, on Now Playing, on Search, in the Library and on its own pages. Each piece sits in a locked box that can't see the rest of Glyph, your account or the internet; its buttons only talk to the plugin. The plugin's details list every place it uses.
+- **Plugins can add their own content to Sylabl**: a plugin can now show its own buttons, cards and small forms in fixed places: on Home, in the sidebar, in the player bar, on Now Playing, on Search, in the Library and on its own pages. Each piece sits in a locked box that can't see the rest of Sylabl, your account or the internet; its buttons only talk to the plugin. The plugin's details list every place it uses.
 - **Plugins can do more**: with your permission a plugin can now save songs or whole playlists for offline listening (new downloads permission), put songs right after the playing one, start a radio, search with a filter, and open pages like the library or a playlist.
 
 - **Plugins made by Glyph**: plugins from Glyph's own GitHub organisation (glyphmusic) now show "By Glyph" and install without the warning. What they may do is still listed.
-- **Make plugins with an AI assistant**: Glyph's MCP server has two new tools. `plugin_api_search` searches everything a plugin can use or change (manifest fields, permissions, functions, events, look parts, style sheets, icons, Glyph's texts and the plugin docs). `screenshot` gives a picture of Glyph as it shows now, after opening any page or the plugin's own page, its card or its settings. So an assistant can make a plugin, look at it and fix what is wrong without leaving Glyph.
+- **Make plugins with an AI assistant**: Sylabl's MCP server has two new tools. `plugin_api_search` searches everything a plugin can use or change (manifest fields, permissions, functions, events, look parts, style sheets, icons, Sylabl's texts and the plugin docs). `screenshot` gives a picture of Sylabl as it shows now, after opening any page or the plugin's own page, its card or its settings. So an assistant can make a plugin, look at it and fix what is wrong without leaving Sylabl.
 - **Moving cover background**: a new switch (palette button above the lyrics, or Settings > Appearance) fills Now Playing on the computer with the song's cover colours, slowly moving.
 - **Word-by-word lyrics on the phone flow**: on the phone, each word now fills smoothly while it is sung, like on the computer.
-- **"Glyph is restarting" screen**: when Glyph restarts or reloads by itself (after an update, a reset, or when the phone app recovers its screen), it now shows "Glyph is restarting" until it is ready again, instead of a blank or black window.
+- **"Sylabl is restarting" screen**: when Sylabl restarts or reloads by itself (after an update, a reset, or when the phone app recovers its screen), it now shows "Sylabl is restarting" until it is ready again, instead of a blank or black window.
 - **Hide plugin parts**: right-click (long press on the phone) a plugin's sidebar entry, title bar button or search result and pick "Hide". Hidden parts come back from the same menu or from Settings > Plugins > the plugin > Hidden parts. This syncs with your other settings.
 - **Plugins on the web**: the web player now has Settings > Plugins too. Themes, looks, icons, fonts and texts of plugins work there, straight from GitHub, and stay in your browser. Plugin code only runs in the app: such plugins say so, and ones that are only code show "Only in the app".
 - **Take back single settings from a plugin**: under "Replaces your own settings" in a plugin's details, each part (font, corners, icons, startup animation, layout, texts, background) now has "Reset", which gives you your own setting back while the plugin stays on. "Use the plugin's" undoes it, "Reset all" does every part at once. This syncs with your other settings.
@@ -193,7 +200,7 @@
 - **Taste starts right after picking favourites**: artists picked in the welcome tour are now used as soon as you go to the next step, not only at the end, so your mixes and Home picks are already being made while you finish the tour.
 - **"Your taste" crashed after saving**: picking favourite artists under Tune taste and pressing Save could show an error page instead of the taste page. It now opens normally.
 - **Pictures pop in on phones**: with performance mode on (which many phones pick by themselves), covers, artist photos and other pictures now fade in softly instead of appearing all at once.
-- **Plugin messages showed code words**: script plugins like Rules showed text keys such as `glyph-rules.sleep_set` instead of their message. Plugins now use their own texts, and English when your language has none. Plugin checks now also need an English text for every own text.
+- **Plugin messages showed code words**: script plugins like Rules showed text keys such as `sylabl-rules.sleep_set` instead of their message. Plugins now use their own texts, and English when your language has none. Plugin checks now also need an English text for every own text.
 
 ### Changed
 
@@ -201,8 +208,8 @@
 - **Title bar on narrow windows**: the update notice becomes a green icon with a tooltip; plugin and server entries move into the sidebar's overflow menu sooner.
 - **Title bar on narrow windows**: the install button becomes an icon first, then the search bar shifts left to keep the controls from overlapping.
 - **Lyrics only is really only lyrics**: the sidebar on the left is hidden in the lyrics-only view too.
-- **Word-by-word wins**: when a song has word-by-word lyrics from any source, Glyph shows them before line-only Apple Music lyrics. Glyph now also asks Musixmatch for word-by-word lyrics.
-- **New logo everywhere on Android**: the notification icon, the widget and the watch app now show the new Glyph note too.
+- **Word-by-word wins**: when a song has word-by-word lyrics from any source, Sylabl shows them before line-only Apple Music lyrics. Sylabl now also asks Musixmatch for word-by-word lyrics.
+- **New logo everywhere on Android**: the notification icon, the widget and the watch app now show the new Sylabl note too.
 
 - **No replay when you come back**: a page you already opened (like Home) no longer lets all its cards rise in again each time you return to it.
 
@@ -210,17 +217,17 @@
 
 ### Added
 
-- **More word-by-word lyrics**: Glyph now also gets lyrics from lrc.red, so many more songs light up word by word. Apple Music lyrics always come first when there are some, also in the list of other versions.
-- **Other versions open at once**: every lyrics version Glyph finds for a song is saved, so "Other versions" shows them right away. Saved versions are looked up again in the background once a day (not under Data Saver).
+- **More word-by-word lyrics**: Sylabl now also gets lyrics from lrc.red, so many more songs light up word by word. Apple Music lyrics always come first when there are some, also in the list of other versions.
+- **Other versions open at once**: every lyrics version Sylabl finds for a song is saved, so "Other versions" shows them right away. Saved versions are looked up again in the background once a day (not under Data Saver).
 - **AI assistants can write lyrics**: the new tool `set_lyrics` writes or replaces a song's lyrics, plain or timed per line or per word, and they show right away. `get_lyrics` can now give the timed lyrics too.
-- **Notification for AI access requests**: when an AI app asks to control Glyph, you also get a system notification on the computer and on the phone, with the app's name and the code.
+- **Notification for AI access requests**: when an AI app asks to control Sylabl, you also get a system notification on the computer and on the phone, with the app's name and the code.
 - **Plugins and themes in one, bundles and own icons**: a plugin can now hold colours, a look, code, settings and menus in one file (kind `plugin`). A bundle installs several plugins together and removes them together. Every plugin can have its own picture, shown in the store, the plugin list and the sidebar.
 - **Plugins can see and mark songs**: a plugin with the new songs permission can read song details (like downloaded) and change how songs look in lists: a badge on the cover, a tag, its own text, colours or small safe HTML pieces. It can also hide or fade songs by rule.
 - **Plugins can change spacing and add a title bar button**: a plugin can make everything tighter or airier, everywhere or for single parts. It can also add a button to the title bar, with a short status next to it, that opens its own full page.
 
 ### Fixed
 
-- **Lyrics all at 0:00**: some Apple Music lyrics came without real timing and every line showed at 0:00. These now show as plain text, and Glyph keeps looking for a timed version.
+- **Lyrics all at 0:00**: some Apple Music lyrics came without real timing and every line showed at 0:00. These now show as plain text, and Sylabl keeps looking for a timed version.
 - **AI access requests close everywhere**: once a request is answered on one device or runs out, its prompt closes on all your devices and does not come back. Needs the next server version.
 - **ChatGPT icon**: connected AI sessions from sites without a plain `/favicon.ico` (like chatgpt.com) now show their icon.
 - **Scroll position on phones**: going Back no longer lands a bit lower than where you were. Home, Search and Library also keep their place when you come back by tapping the tab, and the Settings list keeps its place when you come back from a page.
@@ -235,42 +242,42 @@
 - **More coloured words in titles**: like "for you" on Home, one word of the section titles on Artist, Profile, Stats and Recap pages is now in your accent colour.
 - **Calmer line lyrics**: lyrics that only know when a line starts (not each word) no longer get a fill running from left to right. The line just lights up.
 - **Access requests as a sheet on phones**: the prompt where an AI app asks for access now comes up from the bottom on phones.
-- **Long notes scroll on phones**: a Glyph note too long for its box now scrolls by itself on phones, the same way it does on the computer when you hover it.
+- **Long notes scroll on phones**: a Sylabl note too long for its box now scrolls by itself on phones, the same way it does on the computer when you hover it.
 - **Recent errors for everyone**: Settings > About > Recent errors now shows on every device, also without Advanced.
 - **Settings tabs fade at the edges on phones**: the row of tabs on a settings page fades out left and right when there are more to scroll to.
-- **Paused plugins stand out**: paused plugins are greyed out, and the Glyph version they need shows in red.
+- **Paused plugins stand out**: paused plugins are greyed out, and the Sylabl version they need shows in red.
 
 ## 0.15.4 - 2026-12-04
 
 ### Added
 
-- **Plugins can do much more**: plugins can now be a plain JavaScript file, so making one needs no compiler or build step. Plugins can add commands to the quick search (Ctrl+K) with their own keyboard shortcut, entries in the playlist, artist and album menus, and their own page in the sidebar. They can skip songs by artist, words in the title, length or explicit (Glyph shows a short note each time), sort playlists and remove doubles, copy text, and open a link after you say yes. New plugin events tell when a song ends, the queue changes or a song is liked.
-- **Download on another device**: right-click (computer) or press and hold (phone) the download button of a playlist, album or selection to download it on this device or on another device of your account. A single song has "Download on another device" in its menu, and the devices panel can download the song playing now on any of your devices. If that device is offline, Glyph says so and the download starts there as soon as it is back online.
-- **AI assistants can do much more**: new tools for downloads (also on other devices), the Jam, equalizer presets, playlists (order, description, cover, copy, merge, remove doubles), saved albums, hidden artists, history, recommendations, new releases, similar artists, albums, share links, opening app pages, the mini player, the cache and renaming devices. They can also read and change more settings: background picture, contrast, text size, Now Playing options, music taste and Drift Radio, notifications, plugin updates, data saver, audio channels, and pausing for other apps. Over the Glyph server the new tools need the next server version.
+- **Plugins can do much more**: plugins can now be a plain JavaScript file, so making one needs no compiler or build step. Plugins can add commands to the quick search (Ctrl+K) with their own keyboard shortcut, entries in the playlist, artist and album menus, and their own page in the sidebar. They can skip songs by artist, words in the title, length or explicit (Sylabl shows a short note each time), sort playlists and remove doubles, copy text, and open a link after you say yes. New plugin events tell when a song ends, the queue changes or a song is liked.
+- **Download on another device**: right-click (computer) or press and hold (phone) the download button of a playlist, album or selection to download it on this device or on another device of your account. A single song has "Download on another device" in its menu, and the devices panel can download the song playing now on any of your devices. If that device is offline, Sylabl says so and the download starts there as soon as it is back online.
+- **AI assistants can do much more**: new tools for downloads (also on other devices), the Jam, equalizer presets, playlists (order, description, cover, copy, merge, remove doubles), saved albums, hidden artists, history, recommendations, new releases, similar artists, albums, share links, opening app pages, the mini player, the cache and renaming devices. They can also read and change more settings: background picture, contrast, text size, Now Playing options, music taste and Drift Radio, notifications, plugin updates, data saver, audio channels, and pausing for other apps. Over the Sylabl server the new tools need the next server version.
 - **Playlist descriptions**: a playlist can have a short description under its name (set by an AI assistant for now); it syncs with your account.
-- **Rules plugin**: a plugin by the Glyph team with a sleep timer, quiet hours, a block list for artists and songs, and skipping short or explicit songs.
+- **Rules plugin**: a plugin by the Sylabl team with a sleep timer, quiet hours, a block list for artists and songs, and skipping short or explicit songs.
 
 ## 0.15.3 - 2026-12-04
 
 ### Added
 
-- **New Glyph mark and mix covers**: the note drawn in ASCII dots is now the Glyph mark in the titlebar, and each mix has its own cover (a dot field in the mix colour with "mix 1") on Home, on the mix page and in search.
-- **Better profiles**: you can follow people, and a profile shows followers, following and since when someone is on Glyph. Badges sit next to the name (Glyph team, plugin maker, supporter, early user). A "Listening now" card shows the song someone plays right now. "Listening now" and top artists each have their own switch under Settings > Profile and can be moved like the other sections, and other people now see your section order too (it used to be saved only on your device). Top artists show as numbered chips with pictures. Top songs and recently played show 6 songs first, with "Show more" and "Show less" like on artist pages. You can add links (Discord, website, GitHub, X, Instagram), which show as buttons with the site's own icon on your profile, and pick a profile colour for the top of your profile. Cards like "Listening now", top songs and top artists get a soft colour from their pictures in the background. Needs server 0.13.3.
+- **New Sylabl mark and mix covers**: the note drawn in ASCII dots is now the Sylabl mark in the titlebar, and each mix has its own cover (a dot field in the mix colour with "mix 1") on Home, on the mix page and in search.
+- **Better profiles**: you can follow people, and a profile shows followers, following and since when someone is on Sylabl. Badges sit next to the name (Sylabl team, plugin maker, supporter, early user). A "Listening now" card shows the song someone plays right now. "Listening now" and top artists each have their own switch under Settings > Profile and can be moved like the other sections, and other people now see your section order too (it used to be saved only on your device). Top artists show as numbered chips with pictures. Top songs and recently played show 6 songs first, with "Show more" and "Show less" like on artist pages. You can add links (Discord, website, GitHub, X, Instagram), which show as buttons with the site's own icon on your profile, and pick a profile colour for the top of your profile. Cards like "Listening now", top songs and top artists get a soft colour from their pictures in the background. Needs server 0.13.3.
 
-- **Shared links look like your playlist**: when you share a Glyph link, the preview in Discord, WhatsApp and other apps now shows your playlist's own picture (if it has one) in big, and the colour of the theme you picked instead of always pink. Needs server 0.13.3.
+- **Shared links look like your playlist**: when you share a Sylabl link, the preview in Discord, WhatsApp and other apps now shows your playlist's own picture (if it has one) in big, and the colour of the theme you picked instead of always pink. Needs server 0.13.3.
 
 ### Fixed
 
 - **Slow covers**: small covers in lists only load the small picture, and the medium and big picture of a song are no longer downloaded twice, so the big Now Playing cover no longer waits seconds behind the list. With server 0.13.3 a cover is one request: the server makes all sizes once and sends the right one from its cache (older servers keep the old way).
 
-- **Songs start faster**: when playing through the Glyph server, the next 5 songs in the queue are now prepared ahead of time (source found, first seconds loaded), so next and clicks in the queue play at once. Downloaded songs are skipped, and nothing is loaded ahead under Data Saver.
+- **Songs start faster**: when playing through the Sylabl server, the next 5 songs in the queue are now prepared ahead of time (source found, first seconds loaded), so next and clicks in the queue play at once. Downloaded songs are skipped, and nothing is loaded ahead under Data Saver.
 - **Right version on every device**: a version picked with "Not the right one" is saved with your account and used on all your devices. Only a song you had downloaded is downloaded again in the new version; otherwise the button just says "Use this version" and nothing is downloaded.
-- **Pause when headphones go away**: when the headphones, Bluetooth box or other output the music plays on is unplugged or disconnects, Glyph pauses instead of going on out loud from the next speaker. Works on the computer and on the phone.
+- **Pause when headphones go away**: when the headphones, Bluetooth box or other output the music plays on is unplugged or disconnects, Sylabl pauses instead of going on out loud from the next speaker. Works on the computer and on the phone.
 - **Faster server dashboard**: each part of the dashboard shows as soon as it arrives instead of waiting for the slowest one.
 
 ### Changed
 
-- **Local mode is visible**: when search, YouTube playback or recommendations run on this device, a blue monitor mark sits next to the profile picture. Tapping it, or the status dot, says what runs where, or what of Glyph is down.
+- **Local mode is visible**: when search, YouTube playback or recommendations run on this device, a blue monitor mark sits next to the profile picture. Tapping it, or the status dot, says what runs where, or what of Sylabl is down.
 - **Softer pictures**: covers and artist pictures come out of a soft blur when they load and sharpen smoothly when the better version arrives, instead of popping in.
 
 ## 0.15.2 - 2026-12-02
@@ -281,7 +288,7 @@
 - **Feature guide and first-run hints**: Settings > About > Feature guide walks through the hidden tools (wrong song, lyrics sync, A-B loop and Zen Mode, taste mixes, Now Playing modes, plugins and AI assistants, Jam and Connect). Short hints point out the player bar, search, library, settings and the phone gestures, and onboarding ends with a "You're all set" page.
 - **Synced background pictures**: custom background pictures upload to the account automatically and show up on every signed-in device (needs server 0.13.2).
 - **ASCII covers throughout**: ASCII cover art can now be shown on covers in lists, folders and Now Playing, not just as a background effect.
-- **Simpler settings**: most options move behind Advanced, Playback starts with one choice between "Glyph server" and "This device", and Storage shows cache versus downloads with a Clear cache button that keeps offline downloads.
+- **Simpler settings**: most options move behind Advanced, Playback starts with one choice between "Sylabl server" and "This device", and Storage shows cache versus downloads with a Clear cache button that keeps offline downloads.
 - **Automatic text contrast**: Appearance can switch text between light and dark based on the background picture.
 - **Drag to reorder**: drag rows into place in the queue, your own playlists and the source priority list.
 - **Phone gestures**: swipe the player bar to skip a track, or swipe up to open Now Playing and lyrics.
@@ -289,13 +296,13 @@
 ### Fixed
 
 - **Deezer titles in other scripts** (with server 0.13.2): provider requests ask for English, so servers in other regions no longer cache katakana or other transliterated Western titles; artist pages refresh under new cache keys.
-- **Changelog formatting**: bold text that contains code spans, like **Glyph error codes (`errors.glyph.my`, `/errors`)**, now renders correctly on the changelog page.
+- **Changelog formatting**: bold text that contains code spans, like **Sylabl error codes (`errors.glyph.my`, `/errors`)**, now renders correctly on the changelog page.
 
 ## 0.15.1 - 2026-12-02
 
 ### Added
 
-- **Glyph error codes**: errors across the app now carry structured Glyph error codes (with a shared `glyph-errors` catalog, clickable error code badges, and recent error tracking) so troubleshooting and support reports pinpoint the exact cause.
+- **Sylabl error codes**: errors across the app now carry structured Sylabl error codes (with a shared `sylabl-errors` catalog, clickable error code badges, and recent error tracking) so troubleshooting and support reports pinpoint the exact cause.
 
 ### Fixed
 
@@ -318,17 +325,17 @@
 
 ### Added
 
-- **Glyph status in Settings**: Settings › Status shows live health, 24-hour uptime and any active incidents for Glyph's website, server, docs, app updates and plugin list.
+- **Sylabl status in Settings**: Settings › Status shows live health, 24-hour uptime and any active incidents for Sylabl's website, server, docs, app updates and plugin list.
 - **Jump to playing song**: a locate button in playlists and lists scrolls straight to the currently playing song.
 - **Unavailable song indicator**: songs that currently cannot be resolved or played are greyed out with a tooltip ("Currently unavailable, click to try again") and automatically clear as soon as they play again.
-- **Artist follower counts**: artist pages show aggregate Glyph follower counts alongside improved artist page caching and hero layout.
-- **Google Play bundles**: every release now also has `glyph-<version>-play-aab.zip` with the signed phone and watch app bundles (`.aab`) for Google Play.
+- **Artist follower counts**: artist pages show aggregate Sylabl follower counts alongside improved artist page caching and hero layout.
+- **Google Play bundles**: every release now also has `sylabl-<version>-play-aab.zip` with the signed phone and watch app bundles (`.aab`) for Google Play.
 
 ## 0.14.6 - 2026-11-30
 
 ### Added
 
-- **Glyph for Wear OS**: a new Wear OS 3+ watch app (`glyph-0.14.6-wearos.apk`) to control Glyph on your phone or computer over Wi-Fi, LTE or Bluetooth, with device selection, bezel/crown volume control and a watch-face Tile.
+- **Sylabl for Wear OS**: a new Wear OS 3+ watch app (`sylabl-0.14.6-wearos.apk`) to control Sylabl on your phone or computer over Wi-Fi, LTE or Bluetooth, with device selection, bezel/crown volume control and a watch-face Tile.
 - **Install local plugins from `.zip`**: drag a `.zip` onto Settings › Plugins, use **Install from .zip** (also on phones), or drop it into the plugins folder to install and update your own plugins locally.
 - **AI assistants can build & install plugins**: with plugin access allowed, AI assistants can validate (`check_own_plugin`) and install (`install_own_plugin`) custom local themes and plugins directly.
 - **Color at the top of lists**: optional cover-tinted colour wash at the top of playlists, albums and mixes (toggleable in Settings › Appearance and themeable via `[data-part="list-glow"]`).
@@ -346,7 +353,7 @@
 
 ### Fixed
 
-- **Stuck "No connection" on Android**: Glyph now listens when Android lifts background network blocks and checks connectivity itself if the system still reports offline, so the app no longer stays stuck on "No connection" while the internet works.
+- **Stuck "No connection" on Android**: Sylabl now listens when Android lifts background network blocks and checks connectivity itself if the system still reports offline, so the app no longer stays stuck on "No connection" while the internet works.
 - **Consistent text scaling**: text sizes across pages, overlays, settings and phone screens now all follow your text-size setting cleanly.
 
 ## 0.14.4 - 2026-11-29
@@ -361,8 +368,8 @@
 
 ### Fixed
 
-- **Mixes changing during the day**: your Daily Mixes now stay the same all day (only the time-of-day mix follows the hour), and a mix you search for, like "chill jazz", stays the same that day. When Glyph knows enough songs for it, the mix shows at once without waiting for the server.
-- **Glyph starting again by itself** (phone): after another app like a video paused Glyph, it sometimes started playing again at random. Now Glyph only plays on after a short sound (a voice message, a navigation prompt). After a video or another music app it stays paused until you press play.
+- **Mixes changing during the day**: your Daily Mixes now stay the same all day (only the time-of-day mix follows the hour), and a mix you search for, like "chill jazz", stays the same that day. When Sylabl knows enough songs for it, the mix shows at once without waiting for the server.
+- **Sylabl starting again by itself** (phone): after another app like a video paused Sylabl, it sometimes started playing again at random. Now Sylabl only plays on after a short sound (a voice message, a navigation prompt). After a video or another music app it stays paused until you press play.
 - **Artist pictures and banners showing a song cover**: artists no longer get the playing song's cover as their picture or banner. While a picture loads you see a placeholder instead of a song cover, and an artist page falls back to a song cover only when no real picture exists anywhere.
 
 ## 0.14.3 - 2026-11-29
@@ -373,10 +380,10 @@
 - **Speaker or Bluetooth** (phone): when a Bluetooth box or headphones are connected, the Connect panel lets you pick where music plays: there or on the phone speaker. A newly connected box takes over again, like Android does.
 - **Top songs on your profile**: a new card shows your most played songs. Turn it on and move it in Settings › Profile, next to Playlists and Recently played.
 - **Your taste on all devices**: with the server Taste engine on, your music taste (plays, skips, likes, your start picks) now syncs with your account and is in your data export. If you switch to local-only, it stays on the device; when you switch back, the changes go up.
-- **Music for the time of day**: Glyph learns which genres you like in the morning, afternoon, evening and at night (for example pop in the morning, rock in the evening) and suggests them at that time. Skipping a suggestion at a time of day lowers that genre for that time only. Your taste profile shows what fits each time.
-- **Better taste training**: on the "Good or not?" page every 5th song is from a genre you never play, so Glyph can find new things you like, and every 7th card is an artist to get to know with 3 of their songs: "More of this" or "Less of this".
+- **Music for the time of day**: Sylabl learns which genres you like in the morning, afternoon, evening and at night (for example pop in the morning, rock in the evening) and suggests them at that time. Skipping a suggestion at a time of day lowers that genre for that time only. Your taste profile shows what fits each time.
+- **Better taste training**: on the "Good or not?" page every 5th song is from a genre you never play, so Sylabl can find new things you like, and every 7th card is an artist to get to know with 3 of their songs: "More of this" or "Less of this".
 - **Taste file**: Settings › Playback has Export and Import for your music taste. Import also reads a full data export from the server.
-- **Voice assistants** (phone): Google Assistant, Bixby and other assistants can now control Glyph. Say "play my favourite songs by … on Glyph", "play … on Glyph", "play songs like … on Glyph" or "search for … on Glyph". Pause, play on and next work by voice too.
+- **Voice assistants** (phone): Google Assistant, Bixby and other assistants can now control Sylabl. Say "play my favourite songs by … on Sylabl", "play … on Sylabl", "play songs like … on Sylabl" or "search for … on Sylabl". Pause, play on and next work by voice too.
 - **AI assistant access on all devices**: with AI assistants set to *Through the server*, what they may read or change is saved on the server, so it is the same on every device. The server also refuses what you do not allow.
 
 ### Changed
@@ -400,7 +407,7 @@
 
 - **No connection bar**: when the internet is gone for a few seconds, a thin bar shows "No connection" at the very bottom, with your downloaded songs and a button to play them. It goes away as soon as you are back online.
 - **Saved music when offline** (phone): a sheet comes up with Downloads and every playlist that has downloaded songs, ready to play.
-- **Glyph on X**: Settings › About now links to [@glyph_my](https://x.com/glyph_my) on X.
+- **Sylabl on X**: Settings › About now links to [@glyph_my](https://x.com/glyph_my) on X, the project's account.
 
 ### Fixed
 
@@ -420,7 +427,7 @@
 ### Added
 
 - **Folders in the library**: make a folder (Library › More › New folder) and put playlists in it, by dragging a playlist onto the folder or with "Move to folder" in its menu. A folder opens inside the library; deleting it keeps its playlists. Folders sync between your devices and work on the phone too.
-- **Good or not?**: "Your taste" now has an Easy view. Glyph plays one song after another and you say "Good", "Not for me" or "Skip". Good songs only shape your taste; they land in no playlist. The old page is under "Advanced".
+- **Good or not?**: "Your taste" now has an Easy view. Sylabl plays one song after another and you say "Good", "Not for me" or "Skip". Good songs only shape your taste; they land in no playlist. The old page is under "Advanced".
 - **Media player buttons** (Android): the phone's media player can show Shuffle and Repeat instead of "Add to Liked Songs" (Settings › Playback).
 - **Seek in the media player**: drag the bar in the Android notification or lock screen (or your system's media controls) to jump in the song.
 - **Corners per part for plugins**: a look can round covers, buttons, fields, cards, menus, dialogs and the player separately (`radii`).
@@ -428,7 +435,7 @@
 ### Changed
 
 - **Smoother on the phone**: sheets slide without stutter, and moving or removing songs in the queue is animated without jumping.
-- **Pause when other apps play** (Android): Glyph plays on only when the other sound has surely stopped, and no longer after 2 minutes (before: 5).
+- **Pause when other apps play** (Android): Sylabl plays on only when the other sound has surely stopped, and no longer after 2 minutes (before: 5).
 - **Plugin icon on the Android home screen**: you add it once; after that it follows your look by itself.
 
 ### Fixed
@@ -439,7 +446,7 @@
 
 ### Fixed
 
-- **Device icons in the server dashboard**: each signed-in device now shows its own icon (phone, computer, laptop or browser for Glyph Web) instead of a phone for all of them.
+- **Device icons in the server dashboard**: each signed-in device now shows its own icon (phone, computer, laptop or browser for Sylabl Web) instead of a phone for all of them.
 
 ## 0.13.10 - 2026-11-25
 
@@ -452,21 +459,21 @@
 ### Fixed
 
 - **Sign in on the web**: on glyph.my/web, signing in through the website page and creating an account with a name and password work again.
-- **Black bar on iPhone**: Glyph added to the iPhone home screen as a web app now fills the whole screen, without a black bar under the tabs.
+- **Black bar on iPhone**: Sylabl added to the iPhone home screen as a web app now fills the whole screen, without a black bar under the tabs.
 
 ## 0.13.8 - 2026-11-25
 
 ### Added
 
-- **Pause when other apps play** (Android): Glyph pauses when another app starts playing sound, like a YouTube video or a voice message. When the other sound stops, Glyph plays on. It stays paused after a music app like Spotify, or when the other sound played longer than 5 minutes. Both can be turned off in Settings › Playback › Content.
-- **Plugin app icon on the Android home screen**: Android doesn't let an app swap its own home screen icon for any picture. A plugin's page now has "Add to home screen", which puts a Glyph shortcut with the plugin's icon there (Android asks first).
-- **Broken look parts are shown**: when part of a plugin's look doesn't work (an app icon of the wrong size, a missing file …), its page now lists it, instead of Glyph quietly using its own. The preview also works for plugins you made yourself.
+- **Pause when other apps play** (Android): Sylabl pauses when another app starts playing sound, like a YouTube video or a voice message. When the other sound stops, Sylabl plays on. It stays paused after a music app like Spotify, or when the other sound played longer than 5 minutes. Both can be turned off in Settings › Playback › Content.
+- **Plugin app icon on the Android home screen**: Android doesn't let an app swap its own home screen icon for any picture. A plugin's page now has "Add to home screen", which puts a Sylabl shortcut with the plugin's icon there (Android asks first).
+- **Broken look parts are shown**: when part of a plugin's look doesn't work (an app icon of the wrong size, a missing file …), its page now lists it, instead of Sylabl quietly using its own. The preview also works for plugins you made yourself.
 
 ### Changed
 
 - **Song radio sounds like the song**: a radio started from a song now picks songs with the same genre and mood first. Songs of another kind of music move down, and your overall taste only nudges the order.
 - **More songs for the radio**: the radio looks at more similar songs, also at songs similar to the best matches, so it has much more to choose from.
-- **Radio starts right away**: when the last song of the queue plays, Glyph already finds the radio songs in the background, so the radio starts the moment the song ends.
+- **Radio starts right away**: when the last song of the queue plays, Sylabl already finds the radio songs in the background, so the radio starts the moment the song ends.
 
 ### Fixed
 
@@ -478,7 +485,7 @@
 ### Added
 
 - **See a plugin before you use it**: a plugin's page now shows its app icon, the icons it replaces, its background pictures and its startup animation. Plugins with their own app icon show it in the list too.
-- **Solve plugin conflicts**: when two plugins change the same thing, press "Use this one" on a plugin's page to pick which one wins. Glyph remembers it. Until you pick, the plugin whose name comes first wins.
+- **Solve plugin conflicts**: when two plugins change the same thing, press "Use this one" on a plugin's page to pick which one wins. Sylabl remembers it. Until you pick, the plugin whose name comes first wins.
 - **Plugin warnings**: a plugin's page (and the warning before you install it) lists your own settings it replaces while it is on, like the background, font or app icon. When two plugins change the same thing, both say "Plugin conflict" and which one wins.
 
 ### Changed
@@ -494,9 +501,9 @@
 
 ### Fixed
 
-- **Covers in long playlists**: when the server asks Glyph to slow down while you scroll, covers keep loading in the background and show up as soon as the server allows it again, instead of a music note for half a minute. Each new try waits a little longer, and rows you scrolled past are no longer asked for. Downloaded songs and covers that are already saved show right away without waiting in line.
-- **Plugin corners**: a look's corner roundness now changes the corners of the whole interface, not only a few panels. The plugin page says how round, compared to Glyph's.
-- **Plugin app icons, startup animations and layouts missing**: plugins installed with an older Glyph lost the parts that Glyph did not know yet. Glyph now installs them again in full by itself.
+- **Covers in long playlists**: when the server asks Sylabl to slow down while you scroll, covers keep loading in the background and show up as soon as the server allows it again, instead of a music note for half a minute. Each new try waits a little longer, and rows you scrolled past are no longer asked for. Downloaded songs and covers that are already saved show right away without waiting in line.
+- **Plugin corners**: a look's corner roundness now changes the corners of the whole interface, not only a few panels. The plugin page says how round, compared to Sylabl's.
+- **Plugin app icons, startup animations and layouts missing**: plugins installed with an older Sylabl lost the parts that Sylabl did not know yet. Sylabl now installs them again in full by itself.
 - **Plugin texts**: when two plugins replace the same text, the same one wins as for the rest of a look.
 - **Closing sheets by tapping beside them**: tapping above an open sheet, menu or dialog to close it no longer also taps the button or song underneath (for example starting a song).
 - **Lists on phones**: a fast scroll up now stops at the top of the list instead of flinging the search bar into view and pulling it back. Scroll up once more to show the search bar.
@@ -514,16 +521,16 @@
 
 ### Added
 
-- **Glyph Drift (beta)**: a new radio that keeps playing when the queue ends, built on Glyph's own taste instead of Last.fm. Songs you play to the end lead the way, skipped songs steer it away, and it adds a few songs at a time so it follows your mood. Turn it on in Settings > Playback > Content.
-- **Plugins can change the app icon and the whole font**: a plugin's look can bring its own app icon (window, taskbar, tray, Dock, and the app overview on Android), its own font file for all text, and its own monospaced font. Turn the plugin off and Glyph's icon and fonts come back.
+- **Sylabl Drift (beta)**: a new radio that keeps playing when the queue ends, built on Sylabl's own taste instead of Last.fm. Songs you play to the end lead the way, skipped songs steer it away, and it adds a few songs at a time so it follows your mood. Turn it on in Settings > Playback > Content.
+- **Plugins can change the app icon and the whole font**: a plugin's look can bring its own app icon (window, taskbar, tray, Dock, and the app overview on Android), its own font file for all text, and its own monospaced font. Turn the plugin off and Sylabl's icon and fonts come back.
 - **Plugins can rearrange the home page, sidebar and tabs**: a plugin's look can put the sections of the home page, the sidebar entries and the tabs on phones in a new order, or hide some. Settings always stays in the sidebar.
 - **Plugins can move the sidebar and change the startup animation**: a plugin's look can put the sidebar on the right (the queue and lyrics panel then opens on the left) and bring its own ASCII picture for the startup animation, shown from the next start.
 - **Downloads keep their info**: album, cover and lyrics are now saved with every download.
-- **Better plugin versions**: a plugin can say up to which Glyph version it works (`max_app`). If your Glyph is too new or too old for a plugin, it stays installed but pauses until an update fits, and Settings > Plugins shows it under "Paused". If the newest version does not fit your Glyph, Glyph offers the newest one that does. Each plugin's page lists its earlier versions to go back to, with "Keep this version" to stop updates for it, and shows what changed in an update.
+- **Better plugin versions**: a plugin can say up to which Sylabl version it works (`max_app`). If your Sylabl is too new or too old for a plugin, it stays installed but pauses until an update fits, and Settings > Plugins shows it under "Paused". If the newest version does not fit your Sylabl, Sylabl offers the newest one that does. Each plugin's page lists its earlier versions to go back to, with "Keep this version" to stop updates for it, and shows what changed in an update.
 
 ### Changed
 
-- **Smarter recommendations**: Glyph now links artists you put in the same playlists, play one after another, or that are known to be similar, and suggests new artists close to your favourites first.
+- **Smarter recommendations**: Sylabl now links artists you put in the same playlists, play one after another, or that are known to be similar, and suggests new artists close to your favourites first.
 - **Better search**: small typos ("beleiver", "metalica") still find the right song, and songs you picked from search before rank higher.
 - **Better "Add songs" for playlists**: suggestions now match the sound and artists of the playlist itself, not only your overall taste.
 
@@ -541,11 +548,11 @@
 
 ### Added
 
-- **Music taste profile & Daily Mixes**: Glyph learns what you like and offers personalised Daily Mixes, smarter Radio and search ranking, a new Taste profile page and a short onboarding picker. It is on by default and can be switched off, or kept fully on your device, in Settings.
+- **Music taste profile & Daily Mixes**: Sylabl learns what you like and offers personalised Daily Mixes, smarter Radio and search ranking, a new Taste profile page and a short onboarding picker. It is on by default and can be switched off, or kept fully on your device, in Settings.
 
 ### Fixed
 
-- **Works with every server version**: Taste features only use the Glyph server when it announces support for them; older servers, offline use and the local-only option fall back to on-device recommendations, and existing settings keep working unchanged.
+- **Works with every server version**: Taste features only use the Sylabl server when it announces support for them; older servers, offline use and the local-only option fall back to on-device recommendations, and existing settings keep working unchanged.
 - **Music video player and translations**: smoother video state handling in Now Playing, and all languages are now checked for missing or mismatched texts.
 
 ## 0.13.3 - 2026-11-22
@@ -553,7 +560,7 @@
 ### Fixed
 
 - **Reliable music video playback & quality fallback**: added anonymous YouTube visitor bootstrap (`/sw.js_data` with watch-page fallback and larger HTTP/2 header limit) for native video resolution, skipped DRM/ciphered streams, fixed `<video>` mount timing so autoplay/metadata hooks are never missed, added automatic fallback across untried stream qualities (including audio stream errors), and paused the animated background while a video is playing.
-- **Server dashboard visibility for admins**: transient offline or startup connection errors during the `/admin/v1/me` check no longer hide the Server dashboard permanently; Glyph now retries automatically with backoff and re-checks on backend ready, reconnect, window focus and resume.
+- **Server dashboard visibility for admins**: transient offline or startup connection errors during the `/admin/v1/me` check no longer hide the Server dashboard permanently; Sylabl now retries automatically with backoff and re-checks on backend ready, reconnect, window focus and resume.
 
 ## 0.13.2 - 2026-11-22
 
@@ -577,7 +584,7 @@
 ### Added
 
 - **"Not the right one?" for songs**: if a song played or downloaded the wrong version, open its menu, listen to a 30-second preview of other versions, refine the search and pick the right one. Your choice is saved for you and downloaded right away; the match only changes for everyone once enough listeners confirm it.
-- **Install Glyph as an app (web player)**: the web player offers an install prompt with step-by-step help for iPhone/iPad (Add to Home Screen), Safari on Mac (Add to Dock) and other browsers, plus new app icons.
+- **Install Sylabl as an app (web player)**: the web player offers an install prompt with step-by-step help for iPhone/iPad (Add to Home Screen), Safari on Mac (Add to Dock) and other browsers, plus new app icons.
 - **Active Jams in the Server dashboard**: admins see running Jam rooms with listeners, queue length and how long they have been running.
 - **Draft playlists and shareable settings**: new playlists can be named on phones before they are created, and settings can be shared between devices.
 
@@ -629,7 +636,7 @@
 ### Added
 
 - **Server dashboard in the app**: server owners and accounts given the admin role see a new **Server** page in the sidebar (and mobile menu) showing accounts, storage per person, 30-day charts, device limits, sign-out and bans, server limits, cache stats and pinned app versions.
-- **Go back from Latest to Stable**: switching the update channel back to Stable while running a newer Latest build now offers the newest stable version instead of saying Glyph is up to date.
+- **Go back from Latest to Stable**: switching the update channel back to Stable while running a newer Latest build now offers the newest stable version instead of saying Sylabl is up to date.
 - **Server-pinned update channels**: when a server owner pins a specific version for Stable or Latest, apps connected to that server follow that choice automatically.
 
 ### Fixed
@@ -641,8 +648,8 @@
 
 ### Added
 
-- **Notifications on phones (Android)**: Glyph tells you when a new version is ready and when an artist you follow puts out something new (several at once become one notification). Tap one to open the update page or the album. Glyph checks about twice a day, also while it is closed. Turn each kind off in the new Settings > Notifications (or in Android's settings).
-- **"Update Glyph" when the server needs a newer app**: when a server change no longer works with an older version, that version shows "Update Glyph" over the whole app, with "Update now" (or the download page) instead of half-working screens.
+- **Notifications on phones (Android)**: Sylabl tells you when a new version is ready and when an artist you follow puts out something new (several at once become one notification). Tap one to open the update page or the album. Sylabl checks about twice a day, also while it is closed. Turn each kind off in the new Settings > Notifications (or in Android's settings).
+- **"Update Sylabl" when the server needs a newer app**: when a server change no longer works with an older version, that version shows "Update Sylabl" over the whole app, with "Update now" (or the download page) instead of half-working screens.
 - **Shared links play in the browser**: opening a glyph.my link (playlist, album, song) in a browser now opens the web player with the list ready to play, save to your library or open in the app.
 - **Advanced settings toggle**: power-user settings start hidden behind an "Advanced" switch in Settings so new users are not overwhelmed.
 - **AI assistants can manage plugins (MCP)**: new `list_plugins`, `browse_plugins`, `install_plugin`, `uninstall_plugin` and `enable_plugin` tools (off by default under Integrations > AI assistants, verified plugins only, notifies the UI on changes).
@@ -653,7 +660,7 @@
 
 - **Share instead of "Copy link" on phones**: every "Copy link" in the phone app (artists, Jam invites) now opens the share menu, like songs and playlists already did.
 - **Fewer confirmations**: copying a link in the share menu only changes its button to "Copied" (no message on top; Android shows its own). Adding a song to a playlist or taking it out again in the "Save to" menu shows only the tick, no message with "Undo". Also no message any more where the screen already shows the change (Jam started or joined, copied buttons in settings, hidden artists shown again, MCP sessions renamed or removed, equalizer preset saved). Adding shared songs to several places says so once.
-- **Album names show at once**: album names Glyph looked up for your songs are remembered on the device, so Liked Songs and playlists show them right away when you scroll, also after a restart or a sync. Lookups for new songs run two at a time and appear on the row at once.
+- **Album names show at once**: album names Sylabl looked up for your songs are remembered on the device, so Liked Songs and playlists show them right away when you scroll, also after a restart or a sync. Lookups for new songs run two at a time and appear on the row at once.
 
 ### Fixed
 
@@ -666,22 +673,22 @@
 ### Added
 
 - **Save to a playlist from the heart**: right-click a heart (on phones: press and hold) to pick where the song goes: Liked Songs and every playlist show a round tick, filled when the song is in it. Click to add or take it out; the menu stays open so you can pick several, and "New playlist" makes one with the song.
-- **Your own background picture**: Settings > Appearance > Background picture shows a picture of yours behind Glyph instead of the glow, with Darken and Blur. Big pictures are made smaller, copies stay on this device (up to 40), and text switches to dark ink on bright pictures.
-- **Plugins can restyle the whole interface**: themes and extensions can bring a "look": a font (also their own), rounder or squarer corners, their own icons, background pictures and a style sheet for every part of Glyph (main window, settings, menus, dialogs, toasts, mini player). A look only uses its own files and loads nothing from the internet. A theme's look shows while the theme is used.
-- **Settings > Plugins always looks like Glyph**: every look pauses while it is open, so a look can always be turned off there. The new shortcut Ctrl+Alt+P (Cmd+Option+P on a Mac) opens it from anywhere.
+- **Your own background picture**: Settings > Appearance > Background picture shows a picture of yours behind Sylabl instead of the glow, with Darken and Blur. Big pictures are made smaller, copies stay on this device (up to 40), and text switches to dark ink on bright pictures.
+- **Plugins can restyle the whole interface**: themes and extensions can bring a "look": a font (also their own), rounder or squarer corners, their own icons, background pictures and a style sheet for every part of Sylabl (main window, settings, menus, dialogs, toasts, mini player). A look only uses its own files and loads nothing from the internet. A theme's look shows while the theme is used.
+- **Settings > Plugins always looks like Sylabl**: every look pauses while it is open, so a look can always be turned off there. The new shortcut Ctrl+Alt+P (Cmd+Option+P on a Mac) opens it from anywhere.
 - **Hold a heart on phones**: pressing and holding a heart (and the other buttons with a right-click menu) opens its menu, also in the full-screen player and the mini bar.
-- **Share to Glyph without leaving the app (Android)**: sharing a song or playlist link, or a music file, to Glyph now opens the "Add to Glyph" sheet right over the app you are in. It shows at once while the link is read, then offers Liked Songs, your playlists, "Save as playlist" for a shared playlist and Play. Done or closing takes you back where you were; nothing is added in the background without asking.
+- **Share to Sylabl without leaving the app (Android)**: sharing a song or playlist link, or a music file, to Sylabl now opens the "Add to Sylabl" sheet right over the app you are in. It shows at once while the link is read, then offers Liked Songs, your playlists, "Save as playlist" for a shared playlist and Play. Done or closing takes you back where you were; nothing is added in the background without asking.
 
 ### Changed
 
 - **Volume levelling like Spotify**: "Even out volume" now gives every song one fixed volume for its whole length, measured the way streaming services do (bass counts less, quiet parts and silence are left out). A scream, a loud chorus or a bass drop no longer turns the rest of the song down. Each song is measured once in the background and remembered.
 - **Bass boost keeps the volume**: the equalizer no longer changes how loud a song is levelled. Peaks it pushes over the top are caught for a moment only: a bass peak turns only the bass down, everything else stays as it is.
-- **Glyph icon in the status bar (Android)**: while music plays, the status bar and the media notification show the Glyph note instead of a play triangle.
+- **Sylabl icon in the status bar (Android)**: while music plays, the status bar and the media notification show the Sylabl note instead of a play triangle.
 
 ### Fixed
 
 - **Crossfade on phones**: at a crossfade the next song often started over, or nothing played while the time ran on, and after that playback could stop with "audio output is not responding". The next song now fades in and plays on. Pressing play after a long pause no longer trips the same check.
-- **Songs no longer stop or skip when the sound output hangs**: if the phone's sound output stops taking audio, Glyph opens it again and goes on where the song was.
+- **Songs no longer stop or skip when the sound output hangs**: if the phone's sound output stops taking audio, Sylabl opens it again and goes on where the song was.
 - **A song whose stream breaks midway goes on from there**: after a network drop the song continues at the same spot instead of ending early and jumping to the next one. An expired link is fetched again and also continues at the same spot instead of starting the song over.
 - **"Choose picture" on phones (Android)**: the button for a playlist picture (and the profile picture and playlist import) opened nothing; it now opens the phone's photo or file picker.
 
@@ -689,7 +696,7 @@
 
 ### Added
 
-- **Device check on first start**: Glyph now checks the computer or phone once before the background starts and picks what suits it: graphics card or processor for the animations (Settings > Appearance > Animations), and performance mode on slow processors, few cores, little memory or software-only graphics.
+- **Device check on first start**: Sylabl now checks the computer or phone once before the background starts and picks what suits it: graphics card or processor for the animations (Settings > Appearance > Animations), and performance mode on slow processors, few cores, little memory or software-only graphics.
 - **Performance in the welcome tour**: a new page lets you pick full effects or performance mode; the one that suits the device is marked "Recommended", and it says who draws the background.
 - **Swipe in the queue (phones)**: swipe a song in the queue to the right to add it to the queue again, to the left to take it out.
 - **Queue mark**: songs you added to the queue yourself show a small queue mark in the accent colour before the artist (phone queue and the queue panel on the computer).
@@ -705,7 +712,7 @@
 
 - **ASCII placeholders move again**: with ASCII effects on, the characters in loading placeholders change again as a band sweeps over them (like in the old app), instead of a gradient sliding over still characters. In performance mode they stand still; before, performance mode turned them into plain boxes.
 - **"Show more" under an artist's bio**: it only shows when the bio is longer than the card; before, it was always there, even for a short bio.
-- **Black background on some graphics cards**: some graphics cards started the GPU animations but drew nothing. Glyph now draws a test picture first and checks the first frames of the real background against the processor's maths; when the graphics card fails (wrong or black picture, errors, keeps dropping out), the processor takes over at once, a message says so, and the GPU choice is locked on that device until "Try again" in Settings > Appearance > Animations.
+- **Black background on some graphics cards**: some graphics cards started the GPU animations but drew nothing. Sylabl now draws a test picture first and checks the first frames of the real background against the processor's maths; when the graphics card fails (wrong or black picture, errors, keeps dropping out), the processor takes over at once, a message says so, and the GPU choice is locked on that device until "Try again" in Settings > Appearance > Animations.
 - **Black screen when unliking many songs**: each unlike saved and redrew the whole library, so unliking a lot of songs quickly could leave a black screen. Hearts tapped close together are now sent as one change after a short pause, and removing a selection is a single change.
 - **Playlist cover after removing songs**: when a playlist went back to one song, its cover kept showing the old mosaic of several covers. It now shows that one song's cover again.
 - **Mini players stay on top**: the mini player could slip behind other windows. It is now put back on top every few seconds, without taking the focus.
@@ -737,18 +744,18 @@
 ### Added
 
 - **Share menu on phones** (app and web): sharing a song, playlist, album or your recap now opens a menu from the bottom instead of only copying. It shows a card with the cover and title, the link, and buttons for Copy link, WhatsApp, Telegram, SMS, e-mail and More (the phone's own share menu). The desktop still copies the link right away.
-- **Share songs to Glyph**: sharing a song link to Glyph (Android share menu, or on the computer "Send to" / `glyph <link>`) now opens a small window where you pick where it goes: Liked Songs (ticked at the start), one or more playlists, or a new playlist. A Play button plays it first. Before, the song always went into Liked Songs.
-- **Open music files with Glyph**: "Open with -> Glyph" for MP3, FLAC, OGG, M4A, AAC, WAV and MKA files on Windows, macOS, Linux and Android. On the computer the files play at once (several selected files play as one list); "Send to -> Glyph" works too, also for a link dragged out of the browser (a .url file). On the phone the same pick window opens. Songs from such files keep playing from the file after you liked or added them.
-- **Copied music links** (computer): copy a Spotify, YouTube or other song or playlist link in another app, switch to Glyph, and a message offers "Add". Can be turned off in Settings > System > "Offer copied music links".
+- **Share songs to Sylabl**: sharing a song link to Sylabl (Android share menu, or on the computer "Send to" / `sylabl <link>`) now opens a small window where you pick where it goes: Liked Songs (ticked at the start), one or more playlists, or a new playlist. A Play button plays it first. Before, the song always went into Liked Songs.
+- **Open music files with Sylabl**: "Open with -> Sylabl" for MP3, FLAC, OGG, M4A, AAC, WAV and MKA files on Windows, macOS, Linux and Android. On the computer the files play at once (several selected files play as one list); "Send to -> Sylabl" works too, also for a link dragged out of the browser (a .url file). On the phone the same pick window opens. Songs from such files keep playing from the file after you liked or added them.
+- **Copied music links** (computer): copy a Spotify, YouTube or other song or playlist link in another app, switch to Sylabl, and a message offers "Add". Can be turned off in Settings > System > "Offer copied music links".
 
 ### Fixed
 
-- **Android app stuck: artists, playlists and the start never loaded**: two parts of the app (the media controls, ten times a second, and the jam / output check) could wait for each other forever. Then nothing in the app moved any more: artist pages kept their placeholders, lists did not open, the app sometimes showed "Glyph could not start", and it seemed frozen after coming back from another app. They now always take their turns in the same order.
+- **Android app stuck: artists, playlists and the start never loaded**: two parts of the app (the media controls, ten times a second, and the jam / output check) could wait for each other forever. Then nothing in the app moved any more: artist pages kept their placeholders, lists did not open, the app sometimes showed "Sylabl could not start", and it seemed frozen after coming back from another app. They now always take their turns in the same order.
 
 ### Changed
 
 - **Artist pages and lists open faster**: opening an artist or a list sent the whole library (all liked songs and playlists) to the screen again, only to move the sidebar order. Now only the parts that changed are sent (10 KB instead of about 240 KB with 1000 liked songs), and lists that did not change are not redrawn. On the emulator Liked Songs and playlists open after 0.1-0.2 s.
-- **Artist pages from the server**: the Glyph server now keeps a whole artist page (popular songs, discography, related artists, fans, photo and banner) for 14 days for everyone, so the app asks once instead of searching and asking four services itself. A new artist shows after about 0.3-0.5 s, one someone else opened before after about 20 ms. Older servers still work: the app looks up what they do not send.
+- **Artist pages from the server**: the Sylabl server now keeps a whole artist page (popular songs, discography, related artists, fans, photo and banner) for 14 days for everyone, so the app asks once instead of searching and asking four services itself. A new artist shows after about 0.3-0.5 s, one someone else opened before after about 20 ms. Older servers still work: the app looks up what they do not send.
 - **More caching**: artist pages and album song lists are kept on the device (artist pages 30 minutes fresh, shown first and refreshed behind for 14 days; albums a week) and also after a restart; offline, the last copy shows instead of an empty page. The app keeps more artist pages (12) and cover lookups (800) in memory before letting go of them.
 - **Coming back from another app (Android)**: library changes made while the app was away (songs played, skipped with the media buttons) are sent once on return instead of piling up, and the app only asks for the player and the queue on return instead of the whole app state.
 
@@ -826,7 +833,7 @@
 ### Fixed
 
 - **Artwork & Deduplication**: prefer non-YouTube cover artwork when merging or importing tracks across providers (`prefer_cover`) and automatically upgrade cached 4:3 YouTube thumbnails on disk to square album covers (`cover.rs`).
-- **Playback, Preload & Radio**: emit `PreloadFailed` when a preloaded next track fails to open or decode so preload state resets cleanly (`glyph-audio`), clear stale player position/loading flags on track switches (`player_stale`, `restored_pos`), and surface `radio_loading` / offline guards properly during radio continuation.
+- **Playback, Preload & Radio**: emit `PreloadFailed` when a preloaded next track fails to open or decode so preload state resets cleanly (`sylabl-audio`), clear stale player position/loading flags on track switches (`player_stale`, `restored_pos`), and surface `radio_loading` / offline guards properly during radio continuation.
 - **Android Lifecycle & Connectivity**: added `nativeDetach` / `nativeResumed` Activity hooks, bounded event queuing and WebView render-process / main-frame retry recovery (`MainActivity.java`), media service resilience (`PlaybackService.java`), and immediate `set_offline_now` state propagation on platform connectivity changes.
 - **Web Player (`/web`) & UI**:
   - Added web PWA manifest (`manifest.webmanifest`) and app icons (`icon-256.png`, `icon-512.png`).
@@ -857,7 +864,7 @@
   - Batched E2E encrypted sync pushes (`<= 250` items / `1.4 MB` per request) so large libraries do not trigger `413 Payload Too Large`.
   - Fixed web login (Argon2 WASM CSP), keybind guard (`keys.ts`), signed-out `/web` hiding Listening Stats and AI Assistants (MCP) settings, artist banner flashing, and mobile search bar focus/tap.
 - **Desktop & Android**:
-  - Fixed Android startup black screen (`glyph-android` / `MainActivity`) and white transparent desktop mini player window (`#mini`).
+  - Fixed Android startup black screen (`sylabl-android` / `MainActivity`) and white transparent desktop mini player window (`#mini`).
   - Added Windows minimize/tray EcoQoS power-saving mode, WebView suspension, and memory trim, plus pausing background ASCII/canvas animation during window resize and UI transitions.
 
 ### Changed
@@ -868,19 +875,19 @@
 
 ### Changed
 
-- **Desktop and Android UI migrated to Tauri 2 + Svelte (`glyph-ui`)**: the desktop app (`glyph-tauri`) and Android WebView shell (`glyph-android`, keeping native `PlaybackService` background playback) now run the shared Svelte interface on top of `glyph-core` and `glyph-audio`, replacing the GPUI UI layer while preserving desktop features (mini player window, tray, media keys, taskbar/Dock integration, Discord Rich Presence, gapless playback, plugins, local HTTP MCP server, and `glyph://` links).
+- **Desktop and Android UI migrated to Tauri 2 + Svelte (`sylabl-ui`)**: the desktop app (`sylabl-tauri`) and Android WebView shell (`sylabl-android`, keeping native `PlaybackService` background playback) now run the shared Svelte interface on top of `sylabl-core` and `sylabl-audio`, replacing the GPUI UI layer while preserving desktop features (mini player window, tray, media keys, taskbar/Dock integration, Discord Rich Presence, gapless playback, plugins, local HTTP MCP server, and `sylabl://` links).
 - Linux packages (`.deb` / `.rpm`) now depend on WebKitGTK and GTK 3 (`libwebkit2gtk-4.1-0` / `webkit2gtk4.1`, `libgtk-3-0`, `libayatana-appindicator3-1`) for the Tauri desktop shell.
 
 ### Added
 
-- **Web player build (`glyph-ui` web backend)**: adds browser playback mode for `glyph.my/web` using direct provider `<audio>` streams and the official YouTube IFrame embed, browser-local storage (`localStorage`), end-to-end encrypted account sync, listening statistics, and server-relay MCP approval prompts.
-- **Public profiles & MCP controls (`glyph-protocol` 0.11.0)**: configurable profile section order (`playlists`, `recent`) and additional MCP playback/queue/device tools (`queue_remove`, `queue_move`, `queue_jump`, `queue_clear`, `start_radio`, `sleep_timer`, `recent_songs`, `list_devices`, `play_on_device`, `select_device`).
+- **Web player build (`sylabl-ui` web backend)**: adds browser playback mode for `glyph.my/web` using direct provider `<audio>` streams and the official YouTube IFrame embed, browser-local storage (`localStorage`), end-to-end encrypted account sync, listening statistics, and server-relay MCP approval prompts.
+- **Public profiles & MCP controls (`sylabl-protocol` 0.11.0)**: configurable profile section order (`playlists`, `recent`) and additional MCP playback/queue/device tools (`queue_remove`, `queue_move`, `queue_jump`, `queue_clear`, `start_radio`, `sleep_timer`, `recent_songs`, `list_devices`, `play_on_device`, `select_device`).
 
 ## 0.11.0 - 2026-11-14
 
 ### Added
 
-- Settings › Account: "Glyph links when sharing" (on by default). Signed in, "Copy link" makes a glyph.my link that plays in the browser, opens in Glyph and works with yt-dlp; off, it copies the song's own link on its platform and lists as a share code.
+- Settings › Account: "Sylabl links when sharing" (on by default). Signed in, "Copy link" makes a glyph.my link that plays in the browser, opens in Sylabl and works with yt-dlp; off, it copies the song's own link on its platform and lists as a share code.
 
 ### Security
 
@@ -891,8 +898,8 @@
 
 - macOS: all text shows again. The macOS builds were made without GPUI's text system, so every label, title and value was blank while icons and controls still drew.
 - Songs behind YouTube's bot check play again with the built-in r-dlp (r-dlp 0.2.2): its visitor check failed over HTTP/2, so these songs either failed or fell back to the much slower yt-dlp.
-- A song clicked right after the start, before Glyph had finished connecting, now plays as soon as it is ready instead of showing "Backend offline" and doing nothing. A search typed in that moment runs again by itself.
-- YouTube through the Glyph server: when the server answers without YouTube audio for a song that should come from YouTube (for example with "Use YouTube only"), this computer tries itself with r-dlp before the song counts as not found.
+- A song clicked right after the start, before Sylabl had finished connecting, now plays as soon as it is ready instead of showing "Backend offline" and doing nothing. A search typed in that moment runs again by itself.
+- YouTube through the Sylabl server: when the server answers without YouTube audio for a song that should come from YouTube (for example with "Use YouTube only"), this computer tries itself with r-dlp before the song counts as not found.
 
 ### Changed
 
@@ -914,7 +921,7 @@
 
 - First-start tour: after the splash on a fresh install (desktop and Android), seven short pages introduce search, the library, sound, lyrics, sync and Connect, and colour themes, each with a small live illustration to try out. Arrow keys, Enter and Escape on desktop, swipes on phones; Settings › About › Introduction shows it again.
 - A single song link (Spotify, YouTube including Shorts and live links, Deezer) pasted into the search bar adds that song to Liked Songs.
-- Android: Glyph appears in the share sheet. Shared song and playlist links, or plain text such as a song name, open like text pasted into the search bar.
+- Android: Sylabl appears in the share sheet. Shared song and playlist links, or plain text such as a song name, open like text pasted into the search bar.
 - Settings › Playback: "Skip songs that can't play" (on by default) and "Search longer", which tries more videos and other search wordings before a song counts as not found.
 - Deleted playlists can be removed from the trash for good.
 
@@ -947,11 +954,11 @@
 - **Equalizer: bass and headroom**: an extra bass shelf around 90 Hz and a headroom slider that lowers the level before the equalizer so boosts do not clip.
 - **Favourite background visualizer**: Settings › Appearance › Background visualizer keeps one glow shape instead of a new one per song.
 - **Text size**: Settings › Appearance › Text size (small to extra large).
-- **AI assistants can look things up in the docs**: Glyph's MCP server has two more tools, `docs_search` and `docs_read`, that search and read docs.glyph.my. They are always allowed, whatever the assistant may do otherwise, because they read nothing of yours.
+- **AI assistants can look things up in the docs**: Sylabl's MCP server has two more tools, `docs_search` and `docs_read`, that search and read docs.glyph.my. They are always allowed, whatever the assistant may do otherwise, because they read nothing of yours.
 
 ### Changed
 
-- Settings › Sources › "Search" is now "Online search via: This device / Glyph server", so it no longer reads as a search of your own files.
+- Settings › Sources › "Search" is now "Online search via: This device / Sylabl server", so it no longer reads as a search of your own files.
 - Lyrics hidden with Ctrl+L stay hidden after a restart (Settings › Playback › Player › Lyrics in Now Playing).
 
 ### Fixed
@@ -968,23 +975,23 @@
 
 ### Added
 
-- **"?" for songs nobody rated**: YouTube does not say whether a song is explicit. Glyph now looks YouTube results up at Deezer (on the server when search runs there, otherwise from this device); a song found there shows its "E" or nothing, a song found nowhere shows "?" (hover: whether it is explicit cannot be told). "Hide explicit songs" also hides the "?" songs.
+- **"?" for songs nobody rated**: YouTube does not say whether a song is explicit. Sylabl now looks YouTube results up at Deezer (on the server when search runs there, otherwise from this device); a song found there shows its "E" or nothing, a song found nowhere shows "?" (hover: whether it is explicit cannot be told). "Hide explicit songs" also hides the "?" songs.
 
 - **End-to-end encrypted library**: liked songs, playlists, albums, artists, history, statistics, settings and API keys leave the device encrypted with a key only your devices hold, so the server stores what it cannot read. There is nothing new to remember: signing in with your password opens the library, a new device gets the key through its pairing code or, on the official server, from your other devices. While an account has no password the server keeps the key, so losing a device never loses the library; setting a password replaces that key with one the server never sees. Playlists you show on your profile stay readable, because the server shows them to others. Update every device: older versions do not read encrypted items.
-- **Transparency page**: Settings › Server › Transparency lists what the server you use can see (library, API keys, searches and playback, profile, device control, Jam, AI assistants, IP address and ids). Glyph works this out from what it sends itself, not from what the server says. Glyph warns at once when a server does something that only makes sense to read your data: a sign-in salt that would reveal a key, changed encrypted entries, a replaced or removed key, changed pairing messages.
-- **What AI assistants may do**: Settings › Integrations › AI assistants now has None, Read or Write for three areas: playback and search, playlists and likes, and listening statistics. Assistants only see the tools you allow, and Glyph refuses every other call, on this computer and through the server. New installs start with Write for playback, Read for playlists and None for statistics, so a song title that tries to instruct an assistant cannot delete or change your playlists.
+- **Transparency page**: Settings › Server › Transparency lists what the server you use can see (library, API keys, searches and playback, profile, device control, Jam, AI assistants, IP address and ids). Sylabl works this out from what it sends itself, not from what the server says. Sylabl warns at once when a server does something that only makes sense to read your data: a sign-in salt that would reveal a key, changed encrypted entries, a replaced or removed key, changed pairing messages.
+- **What AI assistants may do**: Settings › Integrations › AI assistants now has None, Read or Write for three areas: playback and search, playlists and likes, and listening statistics. Assistants only see the tools you allow, and Sylabl refuses every other call, on this computer and through the server. New installs start with Write for playback, Read for playlists and None for statistics, so a song title that tries to instruct an assistant cannot delete or change your playlists.
 
 ### Changed
 
-- **Sign-in on other servers stays in the app**: on a server other than the official one, Glyph offers the password form and a pairing code. That server's own sign-in page opens only after a warning, because a modified server could read the password there. The official server keeps its browser page.
+- **Sign-in on other servers stays in the app**: on a server other than the official one, Sylabl offers the password form and a pairing code. That server's own sign-in page opens only after a warning, because a modified server could read the password there. The official server keeps its browser page.
 - **Pairing codes have four more characters** on servers that support it. The server never sees them; they let the approving device hand the library's key to the new one.
-- **Signed updates**: the in-app updater installs a release only when its checksum list carries a valid signature by the Glyph release key for this exact version. Releases without one are shown but not installed; install them by hand if you trust their source.
-- Songs that reach you from other people (a Jam host's queue, shared playlist codes, public profiles) lose covers from unknown image hosts, links outside known music sites and malformed ids before Glyph shows or plays them.
+- **Signed updates**: the in-app updater installs a release only when its checksum list carries a valid signature by the Sylabl release key for this exact version. Releases without one are shown but not installed; install them by hand if you trust their source.
+- Songs that reach you from other people (a Jam host's queue, shared playlist codes, public profiles) lose covers from unknown image hosts, links outside known music sites and malformed ids before Sylabl shows or plays them.
 
 ### Fixed
 
-- **A modified server could read synced API keys**: it could hand out a sign-in salt that turned the key sent at sign-in into the key that encrypted the API keys. The key that protects your data now comes from a separate derivation that no sign-in salt can match, and Glyph warns when a server tries.
-- Plugin setup and permission texts (service keys, lyrics, audio spectrum) are translated into every language Glyph speaks; outside English and German they showed in English.
+- **A modified server could read synced API keys**: it could hand out a sign-in salt that turned the key sent at sign-in into the key that encrypted the API keys. The key that protects your data now comes from a separate derivation that no sign-in salt can match, and Sylabl warns when a server tries.
+- Plugin setup and permission texts (service keys, lyrics, audio spectrum) are translated into every language Sylabl speaks; outside English and German they showed in English.
 
 ### Fixed
 
@@ -992,23 +999,23 @@
 
 ## 0.7.0 - 2026-10-23
 
-Plugins and extensions, Glyph starting with your computer, real installers on macOS and Linux, and steadier playback on phones.
+Plugins and extensions, Sylabl starting with your computer, real installers on macOS and Linux, and steadier playback on phones.
 
 ### Added
 
-- **Plugin extensions** can supply song lyrics, read the audio spectrum, adjust the local equalizer, edit the local queue and show live progress rows. Service keys are set up per plugin and saved in secure storage; plugins that require a key wait for setup. Plugin calls and queues are bounded, direct access to Glyph servers and private networks is blocked, and account, server, provider and update policies remain controlled by Glyph.
+- **Plugin extensions** can supply song lyrics, read the audio spectrum, adjust the local equalizer, edit the local queue and show live progress rows. Service keys are set up per plugin and saved in secure storage; plugins that require a key wait for setup. Plugin calls and queues are bounded, direct access to Sylabl servers and private networks is blocked, and account, server, provider and update policies remain controlled by Sylabl.
 
-- **Plugins**: Settings › Plugins installs colour themes that people publish on GitHub. Listed themes come from the glyphmusic/plugins index, community themes from every repository with the topic glyph-plugin. Plugins are made by other people, not by Glyph, so before the first install of a plugin Glyph asks you to confirm that you install it at your own risk. Glyph loads both straight from GitHub on your device, without the Glyph server. Search the catalog (forgiving, so typos still match), order it by most stars, recently updated or name, and see each plugin's GitHub stars. Installed themes appear in Settings › Appearance. Click a plugin to see its details and colours. Plugins update automatically when the same repository publishes a newer version (Settings › Plugins › Update automatically, on by default). **Install in Glyph** on glyph.my/plugins opens Glyph on that plugin, ready to install (`glyph://plugin/<id>`).
-- **Extensions**: plugins can now change far more than colours. An extension can rename any text in Glyph, hide settings rows, add its own page under Settings › Plugins, add sections to Glyph's settings pages and entries to the song menu, and run its own code. The code runs in a sandbox (WebAssembly, with a time and memory budget, stopped after repeated errors) and uses only what its permissions allow: playback and the queue, your library, search, Glyph's settings (never keys, passwords or the server address) and the web hosts it names. Before installing, Glyph lists everything a plugin may do, and asks again when an update wants more. Plugins with code install only from the listed index. Switch any extension off without removing it; anything a plugin adds to Glyph names the plugin.
-- **For plugin makers**: drop a folder with a `glyph-plugin.json` (and its `.wasm`) into Glyph's plugins folder and press Settings › Plugins › Plugins folder › Reload to try it before publishing; Reload also restarts its code, and the plugin's page shows what the code logged. Guide and API reference: docs.glyph.my/plugins.
-- **Start with your computer** (Windows, macOS, Linux): Settings › System starts Glyph when you sign in. Choose whether it opens its window or waits in the background with an icon in the system tray (macOS: in the Dock). Click the tray icon to open Glyph; its menu also has Play / Pause, Next, Previous and Quit.
-- **Glyph installs as a real app on macOS and Linux**: macOS gets a `.dmg` with Glyph.app to drag into Applications, Linux a `.deb` and an `.rpm` that put Glyph into the app launcher and uninstall through the package manager. The portable archives stay. Glyph.app updates itself in place; with the Linux packages, Settings › About links to the new package. If you used an archive before, the launcher entry Glyph made for it is removed, so Glyph is not listed twice.
+- **Plugins**: Settings › Plugins installs colour themes that people publish on GitHub. Listed themes come from the glyphmusic/plugins index, community themes from every repository with the topic glyph-plugin. Plugins are made by other people, not by Sylabl, so before the first install of a plugin Sylabl asks you to confirm that you install it at your own risk. Sylabl loads both straight from GitHub on your device, without the Sylabl server. Search the catalog (forgiving, so typos still match), order it by most stars, recently updated or name, and see each plugin's GitHub stars. Installed themes appear in Settings › Appearance. Click a plugin to see its details and colours. Plugins update automatically when the same repository publishes a newer version (Settings › Plugins › Update automatically, on by default). **Install in Sylabl** on glyph.my/plugins opens Sylabl on that plugin, ready to install (`sylabl://plugin/<id>`).
+- **Extensions**: plugins can now change far more than colours. An extension can rename any text in Sylabl, hide settings rows, add its own page under Settings › Plugins, add sections to Sylabl's settings pages and entries to the song menu, and run its own code. The code runs in a sandbox (WebAssembly, with a time and memory budget, stopped after repeated errors) and uses only what its permissions allow: playback and the queue, your library, search, Sylabl's settings (never keys, passwords or the server address) and the web hosts it names. Before installing, Sylabl lists everything a plugin may do, and asks again when an update wants more. Plugins with code install only from the listed index. Switch any extension off without removing it; anything a plugin adds to Sylabl names the plugin.
+- **For plugin makers**: drop a folder with a `glyph-plugin.json` (and its `.wasm`) into Sylabl's plugins folder and press Settings › Plugins › Plugins folder › Reload to try it before publishing; Reload also restarts its code, and the plugin's page shows what the code logged. Guide and API reference: docs.glyph.my/plugins.
+- **Start with your computer** (Windows, macOS, Linux): Settings › System starts Sylabl when you sign in. Choose whether it opens its window or waits in the background with an icon in the system tray (macOS: in the Dock). Click the tray icon to open Sylabl; its menu also has Play / Pause, Next, Previous and Quit.
+- **Sylabl installs as a real app on macOS and Linux**: macOS gets a `.dmg` with Sylabl.app to drag into Applications, Linux a `.deb` and an `.rpm` that put Sylabl into the app launcher and uninstall through the package manager. The portable archives stay. Sylabl.app updates itself in place; with the Linux packages, Settings › About links to the new package. If you used an archive before, the launcher entry Sylabl made for it is removed, so Sylabl is not listed twice.
 - **Uninstalling on Windows asks about your data**: delete all app data (downloaded songs, library, playlists, settings, sign-in, caches), only the downloaded songs and caches, or keep everything. The installer also comes in German now.
 
 ### Changed
 
-- **Device bans on servers**: the app sends a hardware id, a SHA-256 of the computer's or phone's machine id with a Glyph-only salt, so a server operator can ban a device and the ban survives reinstalling. The machine id itself never leaves the device.
-- **New installs play YouTube from this computer with r-dlp**: search still goes through the Glyph server, but YouTube playback starts on "Local" with r-dlp, which needs nothing installed. Existing settings stay as they are.
+- **Device bans on servers**: the app sends a hardware id, a SHA-256 of the computer's or phone's machine id with a Sylabl-only salt, so a server operator can ban a device and the ban survives reinstalling. The machine id itself never leaves the device.
+- **New installs play YouTube from this computer with r-dlp**: search still goes through the Sylabl server, but YouTube playback starts on "Local" with r-dlp, which needs nothing installed. Existing settings stay as they are.
 - **Phone volume keys control the speaker you play on**: while a network device (TV, speaker, Cast, AirPlay, MPD) plays, volume up and down set its volume, also from the lock screen.
 - **Pause and volume on network devices react at once**: commands no longer wait behind the device's status checks, and a burst of volume presses goes out as one change.
 
@@ -1024,8 +1031,8 @@ Devices that follow each other at once, a player that skips songs it cannot play
 
 ### Changed
 
-- **Your devices update instantly**: when you control another signed-in Glyph, a new song, pause, volume or a jump shows up within a moment instead of after several seconds. Glyph also checks in with the server far less often while the live connection is up.
-- **A song that cannot play no longer stops the music**: Glyph skips it with a short note and goes on with the next one (after five in a row it stops and says so).
+- **Your devices update instantly**: when you control another signed-in Sylabl, a new song, pause, volume or a jump shows up within a moment instead of after several seconds. Sylabl also checks in with the server far less often while the live connection is up.
+- **A song that cannot play no longer stops the music**: Sylabl skips it with a short note and goes on with the next one (after five in a row it stops and says so).
 - **Undo after removing**: taking a song out of a playlist, Liked Songs, Recently played or Downloads, and deleting a playlist, shows a toast with an "Undo" button.
 - **Sleep timer fades out**: the music gets quieter over the last 30 seconds instead of stopping abruptly; the volume is back when you play again.
 - **Radio after a list goes on from it**: when the queue ends with radio on, the new songs are based on the last few songs, join the end of the queue (so "previous" still goes back into the list) and leave out what just played. Every radio also starts faster.
@@ -1053,7 +1060,7 @@ A phone app that feels like one, updates inside Android and smarter search.
 
 - **Now Playing as a sheet on phones**: it slides up over the page; lyrics open full screen, the queue and Connect as bottom sheets.
 - **Swipe gestures on phones**: swipe the mini player, list rows and the side menu.
-- **Updates inside the Android app**: Settings > About downloads the new APK, checks it and hands it to Android's installer, no detour over GitHub. The first time, Android asks you to allow Glyph to install apps.
+- **Updates inside the Android app**: Settings > About downloads the new APK, checks it and hands it to Android's installer, no detour over GitHub. The first time, Android asks you to allow Sylabl to install apps.
 - **Cover and add button in the Android media controls**: the notification and lock screen show the song's cover behind the controls, and a new add button puts the song into Liked Songs (a check once it is there).
 - **Smoother switching**: every page change, settings page and sub-tab, search filter, the queue / Connect / "Add songs" panel and its tabs now fade in softly instead of cutting over, and the player's sort and volume menus fade out when they close.
 
@@ -1065,7 +1072,7 @@ A phone app that feels like one, updates inside Android and smarter search.
 - Covers that do not load within 4 seconds show the placeholder instead of shimmering forever.
 - Phone layout: more even spacing, home cards in two columns, settings rows only wrap when label and control would collide, and Liked Songs explains how to like a song.
 - The settings window is taller, so the menu fits with a category open.
-- Glyph speaks 8 more languages completely (missing texts filled in).
+- Sylabl speaks 8 more languages completely (missing texts filled in).
 
 ### Fixed
 
@@ -1075,22 +1082,22 @@ A phone app that feels like one, updates inside Android and smarter search.
 
 ## 0.5.0 - 2026-10-21
 
-Glyph on your phone, AirPlay, a sleep timer and your library on every device.
+Sylabl on your phone, AirPlay, a sleep timer and your library on every device.
 
 ### Added
 
-- **Glyph for Android** (preview): the same app on your phone, with a layout made for small screens and playback that keeps going in the background with a media notification. Download `glyph-<version>-android.apk` from the release and install it (it is not in the Play Store yet).
-- **AirPlay**: speakers and receivers that speak classic AirPlay (AirPort Express, AV receivers, shairport-sync and many AirPlay speakers) play from the Connect panel. Glyph streams the song itself (lossless, 44.1 kHz) with volume, pause, seek and the song title on the device. Devices that need pairing (newer HomePods, Apple TV) are not supported yet.
-- **Your devices in Connect**: other Glyph apps signed in to the same account show up in Connect. Control their playback or move your current queue over to them.
+- **Sylabl for Android** (preview): the same app on your phone, with a layout made for small screens and playback that keeps going in the background with a media notification. Download `sylabl-<version>-android.apk` from the release and install it (it is not in the Play Store yet).
+- **AirPlay**: speakers and receivers that speak classic AirPlay (AirPort Express, AV receivers, shairport-sync and many AirPlay speakers) play from the Connect panel. Sylabl streams the song itself (lossless, 44.1 kHz) with volume, pause, seek and the song title on the device. Devices that need pairing (newer HomePods, Apple TV) are not supported yet.
+- **Your devices in Connect**: other Sylabl apps signed in to the same account show up in Connect. Control their playback or move your current queue over to them.
 - **Sleep timer**: the timer button in the player bar and Now Playing pauses after 15, 30, 45, 60 or 90 minutes, or at the end of the current song.
 - **Sort lists** by title, artist, album or length (sort button on a list page). The choice is remembered per list, and playing follows the order you see.
 - **Radio from anything**: "Start radio" on a playlist, album, artist or song mixes songs similar to several songs of the list and spreads out the artists.
 - **New from artists you follow** on Home: their releases from the last eight weeks.
-- **Your year in Glyph** (with listening statistics on): Statistics > "Your 2026 in Glyph" shows listening time, top artist, favourite hour, day and month and your top songs, which you can save as a playlist or share as a link.
+- **Your year in Sylabl** (with listening statistics on): Statistics > "Your 2026 in Sylabl" shows listening time, top artist, favourite hour, day and month and your top songs, which you can save as a playlist or share as a link.
 
 ### Changed
 
-- Your account keeps your listening history, recommendations, list choices and statistics. When you sign in, Glyph offers to merge what you did as a guest; signing out switches to the guest library without deleting downloads.
+- Your account keeps your listening history, recommendations, list choices and statistics. When you sign in, Sylabl offers to merge what you did as a guest; signing out switches to the guest library without deleting downloads.
 - Playlists can stay on this computer or sync with your account; the playlist page shows which.
 - Jam: on glyph.my, changes reach everyone the moment they happen instead of within a few seconds.
 - Jam uses less CPU and data, and the jam panel shows the first 20 queued songs ("Show more" for the rest).
@@ -1115,10 +1122,10 @@ The big one: bring your music over from other services, a smarter queue, spatial
 - **Up next**: songs you add with "Play next" or "Add to queue" get their own section that always plays first. Click any queued song to jump there.
 - **Shuffle styles** (Settings > Playback, or right-click Shuffle): smart shuffle spreads out artists and holds back songs you just heard; fully random is, well, fully random.
 - **Spatial audio**: choose Mono, Stereo or Spatial. Spatial keeps 5.1/7.1 surround positions and renders them for headphones.
-- **Play on another computer** running Music Player Daemon (MPD), with Glyph as the remote.
+- **Play on another computer** running Music Player Daemon (MPD), with Sylabl as the remote.
 - **Listening statistics** (opt-in): time listened, plays, skips, top artists and songs, favourite hours and days. Synced between your devices; turning them off deletes them.
 - **Discord Rich Presence** (Settings > Integrations, off by default): show the current song and cover on your Discord profile.
-- **AI assistants** can control Glyph (play, queue, search, playlists, likes, lyrics), either locally or through your account with an approval in the app.
+- **AI assistants** can control Sylabl (play, queue, search, playlists, likes, lyrics), either locally or through your account with an approval in the app.
 - **Lyrics search**: songs found only through their lyrics show up in an "In lyrics" section.
 - Right-click menus on the player controls for quick options like mini player style, repeat mode, seeking and output device.
 - Artist pages show the full discography, verified badges and an animated equalizer on the playing song.
@@ -1132,7 +1139,7 @@ The big one: bring your music over from other services, a smarter queue, spatial
 - Spotify and YouTube links work without any API keys.
 - YouTube search is much faster. You can choose between the built-in r-dlp (default) and yt-dlp.
 - Search waits until you stop typing.
-- The background animation slows down while Glyph is in the background (you can switch this off), and the window title shows the playing song.
+- The background animation slows down while Sylabl is in the background (you can switch this off), and the window title shows the playing song.
 
 ### Fixed
 
@@ -1149,7 +1156,7 @@ The big one: bring your music over from other services, a smarter queue, spatial
 
 ### Changed
 
-- Works with servers that only allow signed-in accounts (Glyph Server 0.3.0).
+- Works with servers that only allow signed-in accounts (Sylabl Server 0.3.0).
 
 ## 0.2.5 - 2026-10-19
 
@@ -1214,8 +1221,8 @@ Playback starts faster and stops stuttering.
 
 ### Added
 
-- **Share links**: when signed in, copy short Glyph links for songs, artists and playlists, with previews. Shared playlists open as a preview you can add to your library.
-- Glyph warms up the start of songs you hover, lists you open and the next songs in the queue, so they start instantly (respects data saver).
+- **Share links**: when signed in, copy short Sylabl links for songs, artists and playlists, with previews. Shared playlists open as a preview you can add to your library.
+- Sylabl warms up the start of songs you hover, lists you open and the next songs in the queue, so they start instantly (respects data saver).
 
 ### Changed
 
@@ -1229,7 +1236,7 @@ Playback starts faster and stops stuttering.
 
 - Pauses at chunk boundaries while streaming.
 - Playback on Windows under load or while minimized.
-- Audio devices that accept a stream but never play it no longer load forever; Glyph retries and tells you if the device doesn't respond.
+- Audio devices that accept a stream but never play it no longer load forever; Sylabl retries and tells you if the device doesn't respond.
 - Playback through proxies that switch between partial and full responses.
 - Clicking outside Settings closes it instead of clicking whatever is underneath.
 - More space above the queue panel.

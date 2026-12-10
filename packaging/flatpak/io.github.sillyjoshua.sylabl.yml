@@ -1,0 +1,78 @@
+# Flatpak manifest for Flathub (https://github.com/flathub/io.github.sillyjoshua.sylabl).
+# Repackages the signed .deb of the newest stable GitHub release, the way
+# Tauri apps are usually shipped on Flathub. flatpak-external-data-checker
+# (x-checker-data) opens a pull request on the Flathub repo for every new
+# stable release; pre-releases are skipped (`releases/latest`).
+#
+# Local test (Linux):
+#   git clone https://github.com/flathub/shared-modules
+#   flatpak run org.flatpak.Builder --user --install --force-clean \
+#     --install-deps-from=flathub build-dir io.github.sillyjoshua.sylabl.yml
+#   flatpak run io.github.sillyjoshua.sylabl
+id: io.github.sillyjoshua.sylabl
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: sylabl
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  # Tray icon
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # Media keys and now playing (MPRIS name from sylabl-audio/src/media_keys.rs)
+  - --own-name=org.mpris.MediaPlayer2.sylabl
+  - --talk-name=org.freedesktop.Notifications
+  # Local music import and downloads into the Music folder
+  - --filesystem=xdg-music
+  # Discord "now playing" (native and Flatpak Discord)
+  - --filesystem=xdg-run/discord-ipc-0
+  - --filesystem=xdg-run/app/com.discordapp.Discord:create
+
+modules:
+  # Tauri loads the tray library at runtime.
+  - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
+
+  - name: sylabl
+    buildsystem: simple
+    sources:
+      - type: file
+        only-arches: [x86_64]
+        dest-filename: sylabl.deb
+        url: https://github.com/sillyjoshua/sylabl/releases/download/v0.16.3/sylabl-0.16.3-linux-x64.deb
+        sha256: 5aad228e0324d47ce11bc0c61c6d4aff8f929310ba2f3ae03f0b433c7dd3fcc2
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/sillyjoshua/sylabl/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "sylabl-" + $version + "-linux-x64.deb") | .browser_download_url
+          is-main-source: true
+      - type: file
+        only-arches: [aarch64]
+        dest-filename: sylabl.deb
+        url: https://github.com/sillyjoshua/sylabl/releases/download/v0.16.3/sylabl-0.16.3-linux-arm64.deb
+        sha256: 7ef40e06532a02f47bdcd1f35c0ff0a123acb75a75948dc8ea74d660abf60f8c
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/sillyjoshua/sylabl/releases/latest
+          version-query: .tag_name | sub("^v"; "")
+          url-query: .assets[] | select(.name == "sylabl-" + $version + "-linux-arm64.deb") | .browser_download_url
+      - type: file
+        path: io.github.sillyjoshua.sylabl.metainfo.xml
+    build-commands:
+      - ar -x sylabl.deb
+      - tar -xf data.tar.*
+      - install -Dm755 usr/bin/sylabl /app/bin/sylabl
+      - install -Dm644 usr/share/applications/sylabl.desktop /app/share/applications/io.github.sillyjoshua.sylabl.desktop
+      - desktop-file-edit --set-icon=io.github.sillyjoshua.sylabl /app/share/applications/io.github.sillyjoshua.sylabl.desktop
+      - |
+        for s in 16 32 48 64 128 256 512; do
+          install -Dm644 usr/share/icons/hicolor/${s}x${s}/apps/sylabl.png \
+            /app/share/icons/hicolor/${s}x${s}/apps/io.github.sillyjoshua.sylabl.png
+        done
+      - install -Dm644 io.github.sillyjoshua.sylabl.metainfo.xml /app/share/metainfo/io.github.sillyjoshua.sylabl.metainfo.xml
+      - install -Dm644 -t /app/share/licenses/io.github.sillyjoshua.sylabl usr/share/doc/sylabl/LICENSE-MIT usr/share/doc/sylabl/LICENSE-APACHE

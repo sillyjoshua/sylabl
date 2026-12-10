@@ -1,4 +1,4 @@
-# Glyph 0.17.4 - 2026-12-09
+# Sylabl 0.17.4 - 2026-12-09
 
 - **Notifications**: what you read or remove stays that way on every device; on the phone swipe one away or use its x, and hide a new release on Home.
 - **Jam on Desktop**: a computer relaying your phone shows its Jam in Discord, with the Join Jam button when the phone shares it.

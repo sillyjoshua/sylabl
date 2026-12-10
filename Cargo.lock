@@ -2205,178 +2205,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 
 [[package]]
-name = "glyph-android"
-version = "0.17.4"
-dependencies = [
- "android_logger",
- "anyhow",
- "flume",
- "futures",
- "glyph-app",
- "glyph-audio",
- "glyph-core",
- "glyph-errors",
- "glyph-protocol",
- "jni 0.22.4",
- "log",
- "ndk-context",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "glyph-app"
-version = "0.17.4"
-dependencies = [
- "anyhow",
- "flume",
- "futures",
- "glyph-audio",
- "glyph-core",
- "glyph-errors",
- "glyph-protocol",
- "if-addrs",
- "image",
- "qrcode",
- "reqwest 0.12.28",
- "roxmltree",
- "rustls",
- "serde",
- "serde_json",
- "socket2 0.6.5",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "glyph-audio"
-version = "0.17.4"
-dependencies = [
- "anyhow",
- "cpal",
- "flume",
- "glyph-errors",
- "glyph-protocol",
- "raw-window-handle",
- "reqwest 0.12.28",
- "rodio",
- "rustfft",
- "serde_json",
- "sha2",
- "souvlaki",
- "symphonia",
- "thiserror 2.0.21",
- "tracing",
- "webbrowser",
- "webview2-com",
- "windows 0.61.3",
- "wry",
-]
-
-[[package]]
-name = "glyph-core"
-version = "0.17.4"
-dependencies = [
- "anyhow",
- "argon2",
- "async-trait",
- "base64 0.22.1",
- "chacha20poly1305",
- "chrono",
- "dirs 6.0.0",
- "flate2",
- "flume",
- "futures",
- "glyph-errors",
- "glyph-protocol",
- "hkdf",
- "hmac",
- "image",
- "keyring",
- "mozjpeg",
- "mozjpeg-sys",
- "r-dlp",
- "rand 0.8.8",
- "reqwest 0.12.28",
- "rquickjs",
- "self-replace",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "spake2",
- "symphonia",
- "sys-locale",
- "tar",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-tungstenite",
- "toml 0.8.23",
- "tracing",
- "uuid",
- "wasmi",
- "wat",
- "webp",
- "winreg",
- "x25519-dalek",
- "zip",
-]
-
-[[package]]
-name = "glyph-errors"
-version = "0.17.4"
-dependencies = [
- "reqwest 0.12.28",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "glyph-protocol"
-version = "0.17.4"
-dependencies = [
- "minisign-verify",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "glyph-tauri"
-version = "0.17.4"
-dependencies = [
- "anyhow",
- "flume",
- "glyph-app",
- "glyph-audio",
- "glyph-core",
- "glyph-errors",
- "glyph-protocol",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "raw-window-handle",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-clipboard-manager",
- "tauri-plugin-deep-link",
- "tauri-plugin-dialog",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "webview2-com",
- "windows 0.61.3",
- "windows-core 0.62.2",
-]
-
-[[package]]
 name = "gobject-sys"
 version = "0.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5798,6 +5626,178 @@ dependencies = [
  "base64 0.21.7",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "sylabl-android"
+version = "0.17.4"
+dependencies = [
+ "android_logger",
+ "anyhow",
+ "flume",
+ "futures",
+ "jni 0.22.4",
+ "log",
+ "ndk-context",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "sylabl-app",
+ "sylabl-audio",
+ "sylabl-core",
+ "sylabl-errors",
+ "sylabl-protocol",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "sylabl-app"
+version = "0.17.4"
+dependencies = [
+ "anyhow",
+ "flume",
+ "futures",
+ "if-addrs",
+ "image",
+ "qrcode",
+ "reqwest 0.12.28",
+ "roxmltree",
+ "rustls",
+ "serde",
+ "serde_json",
+ "socket2 0.6.5",
+ "sylabl-audio",
+ "sylabl-core",
+ "sylabl-errors",
+ "sylabl-protocol",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "sylabl-audio"
+version = "0.17.4"
+dependencies = [
+ "anyhow",
+ "cpal",
+ "flume",
+ "raw-window-handle",
+ "reqwest 0.12.28",
+ "rodio",
+ "rustfft",
+ "serde_json",
+ "sha2",
+ "souvlaki",
+ "sylabl-errors",
+ "sylabl-protocol",
+ "symphonia",
+ "thiserror 2.0.21",
+ "tracing",
+ "webbrowser",
+ "webview2-com",
+ "windows 0.61.3",
+ "wry",
+]
+
+[[package]]
+name = "sylabl-core"
+version = "0.17.4"
+dependencies = [
+ "anyhow",
+ "argon2",
+ "async-trait",
+ "base64 0.22.1",
+ "chacha20poly1305",
+ "chrono",
+ "dirs 6.0.0",
+ "flate2",
+ "flume",
+ "futures",
+ "hkdf",
+ "hmac",
+ "image",
+ "keyring",
+ "mozjpeg",
+ "mozjpeg-sys",
+ "r-dlp",
+ "rand 0.8.8",
+ "reqwest 0.12.28",
+ "rquickjs",
+ "self-replace",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "spake2",
+ "sylabl-errors",
+ "sylabl-protocol",
+ "symphonia",
+ "sys-locale",
+ "tar",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-tungstenite",
+ "toml 0.8.23",
+ "tracing",
+ "uuid",
+ "wasmi",
+ "wat",
+ "webp",
+ "winreg",
+ "x25519-dalek",
+ "zip",
+]
+
+[[package]]
+name = "sylabl-errors"
+version = "0.17.4"
+dependencies = [
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sylabl-protocol"
+version = "0.17.4"
+dependencies = [
+ "minisign-verify",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sylabl-tauri"
+version = "0.17.4"
+dependencies = [
+ "anyhow",
+ "flume",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "raw-window-handle",
+ "serde",
+ "serde_json",
+ "sylabl-app",
+ "sylabl-audio",
+ "sylabl-core",
+ "sylabl-errors",
+ "sylabl-protocol",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-clipboard-manager",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-dialog",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "webview2-com",
+ "windows 0.61.3",
+ "windows-core 0.62.2",
 ]
 
 [[package]]

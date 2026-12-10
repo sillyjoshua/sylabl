@@ -11,16 +11,16 @@ from pathlib import Path
 def expected_assets(kind, version):
     targets = ['x86_64-unknown-linux-gnu', 'aarch64-unknown-linux-gnu',
                'x86_64-apple-darwin', 'aarch64-apple-darwin', 'x86_64-pc-windows-msvc']
-    prefix = {'server': 'glyph-server', 'apps': 'glyph', 'rdlp': 'r-dlp'}[kind]
+    prefix = {'server': 'glyph-server', 'apps': 'sylabl', 'rdlp': 'r-dlp'}[kind]
     names = {f'{prefix}-{version}-{target}.{"zip" if "windows" in target else "tar.gz"}'
              for target in targets}
     if kind == 'server':
         names.add(f'glyph-server-{version}.tgz')
     elif kind == 'apps':
-        names.update({f'glyph-{version}-windows-x64-setup.exe', f'glyph-{version}-android.apk',
-                      f'glyph-{version}-wearos.apk', f'glyph-{version}-play-aab.zip'})
-        names.update(f'glyph-{version}-macos-{arch}.dmg' for arch in ['x64', 'arm64'])
-        names.update(f'glyph-{version}-linux-{arch}.{ext}'
+        names.update({f'sylabl-{version}-windows-x64-setup.exe', f'sylabl-{version}-android.apk',
+                      f'sylabl-{version}-wearos.apk', f'sylabl-{version}-play-aab.zip'})
+        names.update(f'sylabl-{version}-macos-{arch}.dmg' for arch in ['x64', 'arm64'])
+        names.update(f'sylabl-{version}-linux-{arch}.{ext}'
                      for arch in ['x64', 'arm64'] for ext in ['deb', 'rpm', 'AppImage'])
     return names
 

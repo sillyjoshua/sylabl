@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")"
 FF=${FFMPEG:-ffmpeg}
-OUT=../../glyph-ui/src/lib/pages/guide/clips
+OUT=../../sylabl-ui/src/lib/pages/guide/clips
 enc() {
   "$FF" -v error -y -f concat -safe 0 -i raw/$1/list.txt \
     -vf "$2scale=960:540:flags=lanczos:in_range=pc:out_range=tv:out_color_matrix=bt709,fps=30,format=yuv420p" \

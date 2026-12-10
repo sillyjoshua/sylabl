@@ -1,8 +1,8 @@
 # Icons
 
-Glyph draws its own icons. They live in `assets/icons/ui/`, one SVG file per
+Sylabl draws its own icons. They live in `assets/icons/ui/`, one SVG file per
 icon, and the same files are used by the desktop app, the phone app and the
-web UI (`glyph-ui`). The look is round and soft, with only a few solid parts.
+web UI (`sylabl-ui`). The look is round and soft, with only a few solid parts.
 
 ## The look
 
@@ -33,7 +33,7 @@ web UI (`glyph-ui`). The look is round and soft, with only a few solid parts.
 Every icon file starts like this. Only the shapes inside change.
 
 ```svg
-<!-- Glyph icon set, see docs/ICONS.md -->
+<!-- Sylabl icon set, see docs/ICONS.md -->
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="12" cy="12" r="9.5"/>
 </svg>
@@ -100,7 +100,7 @@ A solid part gets `fill="currentColor"`. No `<polygon>` or `<polyline>`
      `assets/i18n/en.toml` (and the other languages).
    - An on / off icon: draw `my-icon-fill.svg` too and add the name to
      `has_fill` in `src/ui/widgets/buttons.rs` and to `hasFill` in
-     `glyph-ui/src/lib/icons.ts`.
+     `sylabl-ui/src/lib/icons.ts`.
 
 ## Checklist
 
@@ -114,7 +114,7 @@ A solid part gets `fill="currentColor"`. No `<polygon>` or `<polyline>`
 
 ## Test app icon
 
-The Android test build (`gradlew assemblePreview`, "Glyph Test") uses a dark blue
+The Android test build (`gradlew assemblePreview`, "Sylabl Test") uses a dark blue
 icon with grid lines, so it is easy to tell apart from the real app. Make it again
 from the real icons after they change:
 

@@ -5,9 +5,9 @@
             android:name=".WidgetPreview"
             android:exported="true">
             <intent-filter>
-                <action android:name="app.glyph.debug.WIDGET_PREVIEW" />
-                <action android:name="app.glyph.debug.WIDGET_LIBRARY" />
-                <action android:name="app.glyph.debug.WIDGET_PIN" />
+                <action android:name="app.sylabl.debug.WIDGET_PREVIEW" />
+                <action android:name="app.sylabl.debug.WIDGET_LIBRARY" />
+                <action android:name="app.sylabl.debug.WIDGET_PIN" />
             </intent-filter>
         </receiver>
     </application>

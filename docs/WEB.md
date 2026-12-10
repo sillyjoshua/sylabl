@@ -1,17 +1,17 @@
 # Web player
 
-Glyph's Svelte UI (`glyph-ui/`) also runs as a web player at `/web` on the
-Glyph website (`glyph.my/web`). Desktop and phone apps still bundle the UI
+Sylabl's Svelte UI (`sylabl-ui/`) also runs as a web player at `/web` on the
+Sylabl website (`glyph.my/web`). Desktop and phone apps still bundle the UI
 locally and do all streaming and library work on the device.
 
 ## Backends
 
-`glyph-ui/src/lib/api/backend.ts` picks one of three backends at start-up:
+`sylabl-ui/src/lib/api/backend.ts` picks one of three backends at start-up:
 
 | Kind | File | When it runs |
 | --- | --- | --- |
 | `tauri` | `src/lib/api/tauri.ts` | Inside a Tauri webview (`__TAURI_INTERNALS__` present) |
-| `web` | `src/lib/api/web.ts` | Built with `VITE_GLYPH_WEB=1` (`npm run build:web`) or served under `/web` |
+| `web` | `src/lib/api/web.ts` | Built with `VITE_SYLABL_WEB=1` (`npm run build:web`) or served under `/web` |
 | `demo` | `src/lib/api/demo.ts` | Plain `npm run dev` in a browser (sample data for UI work) |
 
 The `demo` chunk is only imported by the demo path, so `build:web` leaves the
@@ -22,7 +22,7 @@ sample catalogue out of `dist-web/`.
 - **Catalog & metadata (`src/lib/api/web-server.ts`):** calls `glyph-server`'s
   public `/v1/*` routes (`GET /v1/search` SSE, `GET /v1/resolve?direct=1`,
   `GET /v1/lyrics`, `GET /v1/similar`, `GET /v1/chart`, `GET /v1/health`).
-  Override the server origin with `VITE_GLYPH_SERVER=https://api.glyph.my` if
+  Override the server origin with `VITE_SYLABL_SERVER=https://api.glyph.my` if
   the UI is hosted separately from the API.
 - **Audio playback (`src/lib/api/web-player.ts`):**
   - Direct streams (Audius, Jamendo, Internet Archive, Radio Browser) and
@@ -38,12 +38,12 @@ sample catalogue out of `dist-web/`.
     (`?direct=1`).
 - **Browser storage (`src/lib/api/web-store.ts`):** settings, liked songs,
   playlists, followed artists, saved albums, queue, listening statistics, and
-  recent items live in `localStorage` under `glyph.web.*`.
+  recent items live in `localStorage` under `sylabl.web.*`.
 - **Accounts, E2E sync & profiles (`src/lib/api/web-account.ts`, `web-e2e.ts`):**
   users can sign in on `/web` (browser passkey/password flow or in-app handle +
   password), manage their account and devices, edit their public profile, and
   sync their library, settings (the same `setting` sections as
-  `glyph_core::settings_sync`, without updates, integrations, taste and the
+  `sylabl_core::settings_sync`, without updates, integrations, taste and the
   background picture) and listening statistics end-to-end encrypted (`XChaCha20-Poly1305`
   + `X25519` + `Argon2id`) with desktop and phone apps.
 - **Listening statistics (`src/lib/api/web-stats.ts`):** when enabled in
@@ -67,18 +67,18 @@ sample catalogue out of `dist-web/`.
   iPhone & iPad users get an interactive *"Add to Home Screen"* guide (also
   opened directly via `/web/?install=1` from `glyph.my/download`).
 - **Settings backup & share (`src/lib/api/settings-share.ts`):**
-  *Settings › Backup & share* encodes and imports `glyph:settings:` codes and
-  `glyph-settings.json` files compatible with the desktop and Android apps.
+  *Settings › Backup & share* encodes and imports `sylabl:settings:` codes and
+  `sylabl-settings.json` files compatible with the desktop and Android apps.
 
 ## Build and serve
 
-Build the web bundle in `glyph-apps/glyph-ui`:
+Build the web bundle in `sylabl-apps/sylabl-ui`:
 
 ```bash
-npm --prefix glyph-ui run build:web
+npm --prefix sylabl-ui run build:web
 ```
 
-This writes static files with `base: "/web/"` to `glyph-ui/dist-web/`.
+This writes static files with `base: "/web/"` to `sylabl-ui/dist-web/`.
 
 To copy the built files into `glyph-server/glyph-web/` (used by the Cloudflare
 Worker asset binding and optional native server `--web-dir` / `GLYPH_WEB_DIR`):
@@ -97,7 +97,7 @@ need native code or local hardware/network access are hidden or show an
 - Full SoundCloud and Deezer streams (Deezer plays 30s previews; SoundCloud
   resolves to another source or YouTube embed)
 - Offline downloads and local music folders
-- `yt-dlp` / `glyph-r-dlp` extraction
+- `yt-dlp` / `r-dlp` extraction
 - Equalizer, loudness normalization, crossfade, gapless DSP, and output device
   selection
 - Chromecast, AirPlay, DLNA / UPnP, and MPD

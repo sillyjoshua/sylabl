@@ -1,4 +1,4 @@
-// The Rust side (crates/glyph-android) is built by scripts/build-android.ps1
+// The Rust side (crates/sylabl-android) is built by scripts/build-android.ps1
 // into src/main/jniLibs before Gradle packages it.
 plugins {
     id "com.android.application"
@@ -6,28 +6,28 @@ plugins {
 
 // Version from the workspace Cargo.toml; versionCode must grow with every
 // release or Android refuses the in-app update (0.5.0 -> 500, 1.2.3 -> 10203).
-def glyphVersion = (rootProject.file("../../Cargo.toml").text =~ /(?m)^version\s*=\s*"([^"]+)"/)[0][1]
-def glyphVersionCode = glyphVersion.tokenize("-")[0].tokenize(".").collect { it as int }
+def sylablVersion = (rootProject.file("../../Cargo.toml").text =~ /(?m)^version\s*=\s*"([^"]+)"/)[0][1]
+def sylablVersionCode = sylablVersion.tokenize("-")[0].tokenize(".").collect { it as int }
         .with { it[0] * 10000 + it[1] * 100 + it[2] }
 
 android {
-    namespace = "app.glyph"
+    namespace = "app.sylabl"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.glyph"
+        applicationId = "app.sylabl"
         minSdk = 26
         targetSdk = 36
-        versionCode = glyphVersionCode
-        versionName = glyphVersion
-        manifestPlaceholders = [appLabel: "Glyph"]
+        versionCode = sylablVersionCode
+        versionName = sylablVersion
+        manifestPlaceholders = [appLabel: "Sylabl"]
     }
 
     buildTypes {
         release {
             minifyEnabled = false
             // Local builds use the debug key; CI re-signs release APKs with the
-            // Glyph release key (.github/workflows/android.yml).
+            // Sylabl release key (.github/workflows/android.yml).
             signingConfig = signingConfigs.debug
         }
         // Test build that installs next to the real app (own id and name):
@@ -36,7 +36,7 @@ android {
             initWith release
             applicationIdSuffix ".test"
             versionNameSuffix "-test"
-            manifestPlaceholders = [appLabel: "Glyph Test"]
+            manifestPlaceholders = [appLabel: "Sylabl Test"]
             matchingFallbacks = ["release"]
         }
     }
@@ -62,12 +62,12 @@ dependencies {
     implementation "androidx.media:media:1.7.0"
 }
 
-// Copy the built Svelte UI (glyph-ui/dist) into assets/ui/ before packaging.
+// Copy the built Svelte UI (sylabl-ui/dist) into assets/ui/ before packaging.
 def syncUiAssets = tasks.register("syncUiAssets", Sync) {
-    def distDir = rootProject.file("../../glyph-ui/dist")
+    def distDir = rootProject.file("../../sylabl-ui/dist")
     doFirst {
         if (!distDir.exists()) {
-            throw new GradleException("glyph-ui/dist not found; run 'npm --prefix glyph-ui run build' first")
+            throw new GradleException("sylabl-ui/dist not found; run 'npm --prefix sylabl-ui run build' first")
         }
     }
     from(distDir)

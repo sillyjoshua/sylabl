@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home screen widgets (GlyphWidget, GlyphWidgets). Same keys in every values-* folder. -->
+<!-- Home screen widgets (SylablWidget, SylablWidgets). Same keys in every values-* folder. -->
 <resources>
     <string name="widget_player_label">Плеєр</string>
     <string name="widget_player_description">Трек, обкладинка й керування</string>
