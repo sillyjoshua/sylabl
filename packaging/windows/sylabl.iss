@@ -6,7 +6,7 @@
 #endif
 
 [Setup]
-AppId={{BC67FD4D-D87E-4FA7-AE16-3702E59B6155}
+AppId={{0D90C380-97FB-4B4C-A3FA-64A75A5718BC}
 AppName=Sylabl
 AppVersion={#AppVersion}
 AppPublisher=sillyjoshua
