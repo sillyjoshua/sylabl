@@ -95,7 +95,10 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::ANDROID_KEYSTORE_BASE64 is not set"; exit 1; }
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::notice::ANDROID_KEYSTORE_BASE64 is not set; skipping Android signing."
+            exit 0
+          fi
           VERSION="${{ inputs.tag }}"; VERSION="${VERSION#v}"
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/glyph-release.p12"
           mkdir -p dist
@@ -134,4 +137,4 @@ jobs:
             dist/*.apk
             dist/*.zip
             dist/*.sha256
-          if-no-files-found: error
+          if-no-files-found: ignore

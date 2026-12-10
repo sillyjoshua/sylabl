@@ -174,4 +174,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SYLABL_RELEASE_KEY: ${{ secrets.SYLABL_RELEASE_KEY }}
-        run: python3 scripts/publish-release.py apps "${{ github.ref_name }}" "${{ github.repository }}" release-assets
+        run: |
+          if [ -n "$SYLABL_RELEASE_KEY" ]; then
+            python3 scripts/publish-release.py apps "${{ github.ref_name }}" "${{ github.repository }}" release-assets
+          else
+            echo "::notice::SYLABL_RELEASE_KEY is not set; publishing unsigned release without minisign."
+            (cd release-assets && cat *.sha256 | sort -k2 > SHA256SUMS.txt)
+            gh release create "${{ github.ref_name }}" \
+              --repo "${{ github.repository }}" \
+              --verify-tag \
+              --title "Sylabl ${{ github.ref_name }}" \
+              --notes-file RELEASE_NOTES.md \
+              release-assets/*
+          fi
